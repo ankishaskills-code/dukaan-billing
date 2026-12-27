@@ -47,6 +47,7 @@ input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #b9bfd3;bo
 #lopen{display:flex;align-items:center;gap:8px;justify-content:center}#ldot{width:12px;height:12px;border-radius:50%;background:#a9afc4}#ldot.on{background:#1fa463}
 #link{position:fixed;inset:0;background:#0b0e1cb0;z-index:15;display:grid;place-items:center;padding:12px;overflow:auto}#link .card{max-width:470px;margin:0}#lqr svg{display:block;width:min(270px,70vw);height:auto;margin:auto}#lst{text-align:center;font-weight:700}
 #remote{position:fixed;inset:0;background:var(--bg);z-index:10;padding:0 14px 20px;overflow:auto}#remote .cambar{padding:12px 0}#rst{margin:0 0 12px;font-weight:700}#rtot{font-size:44px;font-weight:800}#rmsg{font-size:19px;font-weight:700;min-height:1.5em}.rb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+#newv{background:#fff4dc;padding:10px 24px;font-weight:600;text-align:center}
 #sbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;color:var(--mut);font-weight:600}
 #sendb,.sales [data-c="CMD-CASH"],.sales [data-c="CMD-UPI"],.sales [data-c="CMD-DONO"],.sales [data-c="CMD-REPRINT"],.sales #lopen,.sales nav [data-v=items],.sales nav [data-v=buy],.sales nav [data-v=sales]{display:none}.sales #sendb{display:block}
 #send{position:fixed;inset:0;background:#fff;z-index:16;overflow:auto;padding:0 16px 20px;text-align:center}#send .cambar{padding:12px 0}#sqr svg{display:block;margin:0 auto;width:min(92vw,58vh);height:auto}#ssum{font-size:30px;font-weight:800}#sdone{max-width:420px;margin:16px auto 0}
@@ -56,7 +57,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:6px;justify-content:space-around;z-index:6}nav button{flex-direction:column;gap:2px;font-size:12px;padding:6px 8px}
 .top{flex-direction:column}.cambtn{justify-content:center;padding:15px}.cols{grid-template-columns:minmax(0,1fr);margin-top:12px;gap:0}.pay{order:-1}#total{font-size:42px}#msg{font-size:19px;padding:12px}#cart td{font-size:17px}.cart{min-height:0}.cart:has(#cart:empty)::after{padding:30px 10px}.card{padding:14px;margin-bottom:12px}.stats{grid-template-columns:1fr 1fr}}
 #print{display:none}
-@media print{header,main,#cam,#link,#remote,#send{display:none!important}body{padding:0}body{background:#fff;color:#000}#print{display:block}}
+@media print{header,main,#newv,#cam,#link,#remote,#send{display:none!important}body{padding:0}body{background:#fff;color:#000}#print{display:block}}
 .rc{width:72mm;margin:0 auto;padding:3mm 0;font:12px/1.35 Arial,sans-serif;color:#000}
 .rc td,.rc th{padding:2px 0;border:0;font-size:12px;color:#000;vertical-align:top}.rc h2{margin:0 0 2px;font-size:20px;line-height:1.15}.rc .lg{display:block;height:17mm;max-width:60mm;margin:0 auto 2mm;object-fit:contain;filter:grayscale(1)}.rc .c{text-align:center}
 .rc hr{border:0;border-top:1px dashed #000;margin:5px 0}.rc .t td{font-size:18px;font-weight:700}
@@ -65,6 +66,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 .cc{display:grid;grid-template-columns:1fr 1fr;gap:8mm;padding:10mm}.cc div{border:2px solid #000;border-radius:4mm;padding:5mm;text-align:center;break-inside:avoid;font:700 26px Arial}.cc svg{width:50mm;height:50mm;display:block;margin:0 auto 3mm}
 </style></head><body>
 <header><div id="brand"></div><nav><button data-v="bill" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Billing</button><button data-v="items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 6.500 6 11h2v9h8v-9h2l2-4.500L15 4a3 3 0 0 1-6 0z"/></svg>Items</button><button data-v="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3"/></svg>Purchases</button><button data-v="sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Sales</button><button data-v="setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button></nav></header>
+<div id="newv" hidden>A new version is ready. <button class="b" onclick="location.reload()">Update now</button></div>
 <main>
 <section class="view on" id="bill">
  <div class="top"><div id="msg" role="status">Scan an item to begin</div><button class="b cambtn" data-cam="bill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 12h8"/></svg>Scan with camera</button><button class="b" id="lopen"><span id="ldot"></span><span id="llab">Connect phone</span></button></div>
@@ -2693,8 +2695,8 @@ $('#smode').onclick=askItems;$('#supd').onclick=askItems;$('#sendb').onclick=ope
 $('#sdone').onclick=()=>{if(!confirm('Has the counter scanned this bill? It will be cleared from this phone.'))return;closeSend();db.cart=[];save();draw();say('Scan the next customer\'s items',true)};
 $('#snsave').onclick=()=>{const n=$('#sname').value.trim();if(!n)return alert('Enter a name');lk.name=n;lsave();salesUI();alert('Saved')};
 $('#sstop').onclick=()=>{if(!confirm('Stop salesperson mode on this phone?'))return;disconnect();lk=null;lsave();remoteUI();salesUI();show('bill')};
-$('#ver').textContent='Version 9';
+$('#ver').textContent='Version 10';
 brand();draw();
 // Sirf web link par: phone me app ki tarah install aur bina internet ke chalna
-if(location.protocol.startsWith('http')&&'serviceWorker'in navigator){document.head.append(Object.assign(document.createElement('link'),{rel:'manifest',href:'manifest.json'}),Object.assign(document.createElement('link'),{rel:'apple-touch-icon',href:'icon-192.png'}));navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
+if(location.protocol.startsWith('http')&&'serviceWorker'in navigator){document.head.append(Object.assign(document.createElement('link'),{rel:'manifest',href:'manifest.json'}),Object.assign(document.createElement('link'),{rel:'apple-touch-icon',href:'icon-192.png'}));const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('#newv').hidden=false});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
 </script></body></html>
