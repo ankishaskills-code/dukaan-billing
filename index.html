@@ -44,13 +44,16 @@ input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #b9bfd3;bo
 #cam .box.hit{border-color:#3ddc84}
 #cmsg{padding:14px;font-size:21px;font-weight:700;text-align:center}#cmsg.ok{background:var(--ok)}#cmsg.bad{background:var(--bad)}
 .cambar{display:flex;gap:10px;padding:12px;align-items:center;justify-content:space-between}.cambar b{font-size:22px}
+#lopen{display:flex;align-items:center;gap:8px;justify-content:center}#ldot{width:12px;height:12px;border-radius:50%;background:#a9afc4}#ldot.on{background:#1fa463}
+#link{position:fixed;inset:0;background:#0b0e1cb0;z-index:15;display:grid;place-items:center;padding:12px;overflow:auto}#link .card{max-width:470px;margin:0}#lqr svg{display:block;width:min(270px,70vw);height:auto;margin:auto}#lst{text-align:center;font-weight:700}
+#remote{position:fixed;inset:0;background:var(--bg);z-index:10;padding:0 14px 20px;overflow:auto}#remote .cambar{padding:12px 0}#rst{margin:0 0 12px;font-weight:700}#rtot{font-size:44px;font-weight:800}#rmsg{font-size:19px;font-weight:700;min-height:1.5em}.rb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 @media(max-width:1000px){header{flex-wrap:wrap;gap:8px}}
 @media(max-width:760px){body{padding-bottom:74px}header{padding:8px 14px}main{padding:12px}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:6px;justify-content:space-around;z-index:6}nav button{flex-direction:column;gap:2px;font-size:12px;padding:6px 8px}
 .top{flex-direction:column}.cambtn{justify-content:center;padding:15px}.cols{grid-template-columns:minmax(0,1fr);margin-top:12px;gap:0}.pay{order:-1}#total{font-size:42px}#msg{font-size:19px;padding:12px}#cart td{font-size:17px}.cart{min-height:0}.cart:has(#cart:empty)::after{padding:30px 10px}.card{padding:14px;margin-bottom:12px}.stats{grid-template-columns:1fr 1fr}}
 #print{display:none}
-@media print{header,main,#cam{display:none!important}body{padding:0}body{background:#fff;color:#000}#print{display:block}}
+@media print{header,main,#cam,#link,#remote{display:none!important}body{padding:0}body{background:#fff;color:#000}#print{display:block}}
 .rc{width:72mm;margin:0 auto;padding:3mm 0;font:12px/1.35 Arial,sans-serif;color:#000}
 .rc td,.rc th{padding:2px 0;border:0;font-size:12px;color:#000;vertical-align:top}.rc h2{margin:0 0 2px;font-size:20px;line-height:1.15}.rc .lg{display:block;height:17mm;max-width:60mm;margin:0 auto 2mm;object-fit:contain;filter:grayscale(1)}.rc .c{text-align:center}
 .rc hr{border:0;border-top:1px dashed #000;margin:5px 0}.rc .t td{font-size:18px;font-weight:700}
@@ -61,7 +64,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 <header><div id="brand"></div><nav><button data-v="bill" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Bill</button><button data-v="items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 6.500 6 11h2v9h8v-9h2l2-4.500L15 4a3 3 0 0 1-6 0z"/></svg>Maal</button><button data-v="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3"/></svg>Bill photo</button><button data-v="sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Bikri</button><button data-v="setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Setting</button></nav></header>
 <main>
 <section class="view on" id="bill">
- <div class="top"><div id="msg" role="status">Kapde ka QR scan karo</div><button class="b cambtn" data-cam="bill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 12h8"/></svg>Camera se scan</button></div>
+ <div class="top"><div id="msg" role="status">Kapde ka QR scan karo</div><button class="b cambtn" data-cam="bill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 12h8"/></svg>Camera se scan</button><button class="b" id="lopen"><span id="ldot"></span><span id="llab">Mobile jodo</span></button></div>
  <div class="cols"><div class="card cart"><table><thead><tr><th>Item</th><th class="r">Pcs</th><th class="r">Rate</th><th class="r">Total</th></tr></thead><tbody id="cart"></tbody></table></div>
  <div class="pay"><div class="card"><span id="pcs"></span><div id="total"></div>
  <button class="b big" data-c="CMD-CASH">CASH - bill nikalo</button><button class="b big upi" data-c="CMD-UPI">UPI - bill nikalo</button><button class="b big mix" data-c="CMD-DONO">CASH + UPI dono</button>
@@ -88,9 +91,12 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
  <div class="card"><b>Counter card</b><p>Ek baar print karke counter par chipka do. Biller inhe scan karega.</p><button class="b" id="cards">Counter card print karo</button></div>
  <div class="card"><b>Dukaan ka logo</b><p>Logo upar screen par aur har bill par aayega. Bill printer black and white hota hai, isliye saaf, gehre rang ka logo accha chhapega.</p><div class="row"><img id="lprev" alt="Dukaan ka logo" hidden><label>Logo ki photo<input type="file" id="lfile" accept="image/*"></label><button class="b red" id="lx">Logo hatao</button></div></div>
  <form class="card" id="ai"><b>AI (sirf bill photo padhne ke liye)</b><p>aistudio.google.com se Gemini API key banakar yahan dalo. Key sirf isi computer me rehti hai, backup file me nahi jati. Billing bina key ke bhi chalti hai.</p><div class="row"><label>Gemini API key<input name="key" type="password" autocomplete="off"></label><label>Model<input name="model" list="models"><datalist id="models"></datalist></label><button class="b">Save aur check karo</button></div><p id="aist" role="status"></p></form>
- <div class="card"><b>Backup</b><p>Sara data isi computer ke browser me hai. Roz backup file pendrive ya Drive me rakho.</p><div class="row"><button class="b" id="exp">Backup file lo</button><label>Backup wapas dalo<input type="file" id="imp" accept=".json"></label></div></div>
+ <div class="card"><b>Backup</b><p>Sara data isi computer ke browser me hai. Roz backup file pendrive ya Drive me rakho. <span id="ver"></span></p><div class="row"><button class="b" id="exp">Backup file lo</button><label>Backup wapas dalo<input type="file" id="imp" accept=".json"></label></div></div>
 </section>
 </main>
+<div id="link" hidden><div class="card"><b>Mobile ko scanner banao</b><p>Mobile ke camera se ye QR scan karo aur link kholo. Phir mobile se scan karoge to item yahin aayega. Dono par internet chahiye.</p><div id="lqr"></div><p id="lst" role="status"></p><div class="row"><button class="b" id="lnew">Naya QR (purane mobile hatao)</button><button class="b" id="lclose">Band karo</button></div></div></div>
+<div id="remote" hidden><div class="cambar"><b>Mobile scanner</b><button class="b" id="rx">Alag karo</button></div><p id="rst" role="status"></p><div class="card"><span id="rpcs"></span><div id="rtot"></div><div id="rmsg" role="status"></div></div>
+<button class="b big upi" id="rcam">Camera se scan</button><div class="rb"><button class="b big" data-r="CMD-CASH">CASH - bill</button><button class="b big upi" data-r="CMD-UPI">UPI - bill</button></div><button class="b" data-r="CMD-HATAO">Aakhri hatao</button></div>
 <div id="cam" hidden><div class="cambar"><b id="ctot"></b><button class="b" id="cx">Band karo</button></div><div class="vid"><video playsinline muted></video><div class="box"></div></div><div id="cmsg" role="status"></div></div><input type="file" id="snap" accept="image/*" capture="environment" hidden><div id="print"></div>
 <script>//---------------------------------------------------------------------
 //
@@ -2411,6 +2417,7 @@ function say(t,ok){$('#msg').textContent=t;$('#msg').className=ok?'ok':'bad';$('
 
 function scan(raw){
  const c=norm(raw);if(!c)return;
+ if(c.includes('#JODO='))return say('Ye QR mobile ke camera se scan karo',false);
  if(c==='CMD-CASH'||c==='CMD-UPI')return finish(c.slice(4));
  if(c==='CMD-DONO'){if(!db.cart.length)return say('Pehle kapda scan karo',false);camStop();$('#mix').hidden=false;$('#mu').value='';mixCalc();$('#mu').focus();return say('UPI ki rakam likho, phir Enter dabao',true)}
  if(c==='CMD-HATAO'){const l=db.cart.at(-1);if(!l)return say('Hatane ko kuch nahi hai',false);if(--l.qty<1)db.cart.pop();save();draw();return say(l.name+' 1 pcs hataya',true)}
@@ -2445,7 +2452,7 @@ const labels=a=>doPrint(a.map(([i,n])=>`<div class="lb">${qr(i.code)}<div><b>${e
 function brand(){const n=db.shop.name||'Meri Dukaan';$('#brand').innerHTML=(db.logo?`<img alt="" src="${esc(db.logo)}">`:`<i>${esc(n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</i>`)+`<div><b>${esc(n)}</b><span>Billing</span></div>`;
  $('#lprev').hidden=!db.logo;if(db.logo)$('#lprev').src=db.logo;else $('#lprev').removeAttribute('src')}
 function draw(){
- $('#ctot').textContent=pcs(db.cart)+' pcs  '+rs(total(db.cart));
+ if(!isRemote())$('#ctot').textContent=pcs(db.cart)+' pcs  '+rs(total(db.cart));
  $('#plist').innerHTML=db.purchases.map((p,n)=>`<tr><td>${esc(p.supplier||'-')}</td><td>${esc(p.no||'-')}</td><td>${new Date(p.at).toLocaleString('en-IN')}</td><td class="r">${pcs(p.lines)}</td><td class="r">${rs(p.total)}</td><td class="r"><button class="b" data-a="plabel" data-n="${n}">Sab label print karo</button></td></tr>`).reverse().join('');
  $('#cart').innerHTML=db.cart.slice().reverse().map(l=>`<tr><td>${esc(l.name)} <small>${esc(l.size)}</small></td><td class="r">${l.qty}</td><td class="r">${rs(l.price)}</td><td class="r">${rs(r2(l.price*l.qty))}</td></tr>`).join('');
  $('#total').textContent=rs(total(db.cart));$('#pcs').textContent=pcs(db.cart)+' pcs';
@@ -2465,7 +2472,7 @@ async function decode(src,w,h){
 // Sirf dibbe ke andar ka hissa padho, taaki paas wala doosra QR scan na ho
 function boxShot(v){const a=v.getBoundingClientRect(),b=$('#cam .box').getBoundingClientRect(),k=Math.max(a.width/v.videoWidth,a.height/v.videoHeight),w=Math.min(b.width*1.1/k,v.videoWidth,v.videoHeight),c=document.createElement('canvas');
  c.width=c.height=Math.round(Math.min(640,Math.max(w,360)));c.getContext('2d',{willReadFrequently:true}).drawImage(v,(v.videoWidth-w)/2,(v.videoHeight-w)/2,w,w,0,0,c.width,c.height);return c}
-function got(c){if(navigator.vibrate)navigator.vibrate(60);if(camTo==='code'){camStop();$('#form').elements.code.value=norm(c);beep(true);$('#form').elements.name.focus()}else scan(c)}
+function got(c){if(navigator.vibrate)navigator.vibrate(60);const j=/#jodo=([0-9a-f]{32})$/.exec(c);if(j){camStop();return pair(j[1])}if(camTo==='remote')return sendScan(c);if(camTo==='code'){camStop();$('#form').elements.code.value=norm(c);beep(true);$('#form').elements.name.focus()}else scan(c)}
 function camStop(){if(!camOn)return;camOn.getTracks().forEach(t=>t.stop());camOn=null;$('#cam video').srcObject=null;$('#cam').hidden=true}
 async function camStart(to){
  camTo=to;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return $('#snap').click();
@@ -2578,6 +2585,63 @@ $('#psave').onclick=()=>{if(!pl.length)return;const c=check();if(c.miss){c.miss.
  i.stock+=l.qty;i.cost=l.cost;if(l.hsn)i.hsn=l.hsn.trim();return{code:i.code,qty:l.qty,cost:l.cost,gst:l.gst}});
  db.purchases.push({supplier:sup,no,at:new Date().toISOString(),total:$('#ptot').value===''?c.sum:+$('#ptot').value,lines});
  if(!save())return;pl=[];$('#rev').hidden=true;$('#ph').value='';draw();st('#pst',pcs(lines)+' pcs stock me jud gaye. Neeche "Sab label print karo" dabao.',true);scrollTo(0,0)};
+// ---------- Mobile ko desktop ka scanner banana ----------
+// Sirf scan ka code aur total relay se jata hai. Room ka 128-bit random naam hi chaabi hai.
+const LKEY='dukaan-link-v1',WEB='https://ankishaskills-code.github.io/dukaan-billing/',RELAY='wss://ldzwggxrpjraiovwupgf.supabase.co/realtime/v1/websocket?vsn=1.0.0&apikey=sb_publishable_9BRhT8thqr5VcXWJKFj1pw__sunF2z4';
+let lk=null,ws=null,joined=false,wref=1,peerAt=0,retry=0,rq=[],busy=false,wait=null;const seenIds=new Map();
+try{lk=JSON.parse(localStorage.getItem(LKEY))}catch(e){}
+function isRemote(){return !!lk&&lk.role==='mobile'}
+const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const wsend=(event,payload,topic)=>{if(!ws||ws.readyState!==1)return false;ws.send(JSON.stringify({topic:topic||'realtime:dukaan-'+lk.room,event,payload,ref:String(++wref),join_ref:'1'}));return true};
+const cast=m=>joined&&wsend('broadcast',{type:'broadcast',event:'m',payload:m});
+function connect(){
+ if(!lk||ws)return;const w=ws=new WebSocket(RELAY);joined=false;
+ w.onopen=()=>w.send(JSON.stringify({topic:'realtime:dukaan-'+lk.room,event:'phx_join',payload:{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[],private:false}},ref:'1',join_ref:'1'}));
+ w.onmessage=e=>{if(ws!==w)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+  if(d.event==='phx_reply'&&d.ref==='1'){joined=d.payload.status==='ok';retry=0;if(joined&&isRemote())cast({t:'hi'});lstat()}
+  else if(d.event==='phx_error'||d.event==='phx_close')w.close();
+  else if(d.event==='broadcast'&&d.payload&&d.payload.payload)onCast(d.payload.payload)};
+ w.onclose=()=>{if(ws!==w)return;ws=null;joined=false;lstat();if(lk)setTimeout(connect,Math.min(1000*2**retry++,20000))}}
+function disconnect(){const w=ws;ws=null;joined=false;peerAt=0;if(w)w.close()}
+const linked=()=>joined&&Date.now()-peerAt<50000;
+setInterval(()=>{if(!ws)return;wsend('heartbeat',{},'phoenix');if(isRemote()&&!document.hidden)cast({t:'hi'});lstat()},20000);
+addEventListener('online',()=>{retry=0;connect()});
+const state=x=>cast({t:'st',pcs:pcs(db.cart),total:total(db.cart),...x});
+function onCast(m){
+ if(isRemote()){if(m.t!=='st')return;peerAt=Date.now();$('#rpcs').textContent=m.pcs+' pcs';$('#rtot').textContent=rs(+m.total||0);$('#ctot').textContent=m.pcs+' pcs  '+rs(+m.total||0);if(m.id){rshow(String(m.msg),m.ok);if(wait&&wait.id===m.id)wait.done(true)}return lstat()}
+ if(m.t==='hi'){peerAt=Date.now();state();return lstat()}
+ if(m.t!=='scan'||typeof m.id!=='string'||typeof m.code!=='string'||m.code.length>500)return;
+ peerAt=Date.now();lstat();
+ // Net atakne par mobile wahi scan dobara bhejta hai; use do baar mat gino
+ if(!seenIds.has(m.id)){scan(m.code);seenIds.set(m.id,{msg:$('#msg').textContent,ok:$('#msg').className==='ok'});if(seenIds.size>300)seenIds.delete(seenIds.keys().next().value)}
+ state({id:m.id,...seenIds.get(m.id)})}
+function rshow(t,ok){for(const q of['#rmsg','#cmsg']){$(q).textContent=t}$('#rmsg').className=ok?'okt':'badt';$('#cmsg').className=ok?'ok':'bad';beep(ok);if(!ok&&navigator.vibrate)navigator.vibrate([200,80,200])}
+function sendScan(c){if(!linked())return rshow('Desktop juda nahi hai. Scan nahi gaya.',false);if(rq.length>=5)return rshow('Thoda ruko, pichla scan ja raha hai',false);rq.push(c);pump()}
+async function pump(){if(busy)return;busy=true;
+ while(rq.length){const id=rid(8),code=rq[0];$('#cmsg').className='';$('#cmsg').textContent='Desktop par bhej raha hai...';let ok=false;
+  for(let n=0;n<3&&!ok&&lk;n++){ok=await new Promise(r=>{const t=setTimeout(()=>r(false),2500);wait={id,done:v=>{clearTimeout(t);r(v)}};cast({t:'scan',id,code})})}
+  wait=null;rq.shift();if(!ok){rq=[];rshow('Desktop se jawab nahi aaya. Desktop par dekho item juda ya nahi, aur print ki khidki band karo.',false)}}
+ busy=false}
+function lstat(){const on=linked();
+ if(isRemote()){$('#rst').textContent=on?'Desktop se juda hai':joined?'Desktop par Billing page kholo':'Internet se jud raha hai...';$('#rst').className=on?'okt':'badt'}
+ else{$('#ldot').className=on?'on':'';$('#llab').textContent=on?'Mobile juda hai':'Mobile jodo';$('#lst').textContent=on?'Mobile jud gaya. Ab scan karo.':!lk?'':!joined?'Internet se jud raha hai...':'Mobile ka intezaar...';$('#lst').className=on?'okt':''}}
+const lsave=()=>lk?localStorage.setItem(LKEY,JSON.stringify(lk)):localStorage.removeItem(LKEY);
+function lqr(){$('#lqr').innerHTML=qr(WEB+'#jodo='+lk.room)}
+function pair(room){if(lk&&lk.role==='desktop'&&lk.room===room)return say('Ye QR doosre mobile se scan karo',false);disconnect();lk={role:'mobile',room};lsave();remoteUI();connect()}
+function remoteUI(){$('#remote').hidden=!isRemote();$('#rpcs').textContent='0 pcs';$('#rtot').textContent=rs(0);$('#rmsg').textContent='';lstat()}
+let held=false;
+// Ek hi computer par do tab khule hon to scan sirf ek tab me jaye
+function desk(){if(held)return connect();if(!navigator.locks){held=true;return connect()}navigator.locks.request('dukaan-link',{ifAvailable:true},l=>{if(!l){$('#lst').textContent='Billing doosre tab me bhi khuli hai. Use band karke page refresh karo.';return}held=true;connect();return new Promise(()=>{})})}
+$('#lopen').onclick=()=>{if(!lk){lk={role:'desktop',room:rid(16)};lsave()}lqr();$('#link').hidden=false;lstat();desk()};
+$('#lclose').onclick=()=>{$('#link').hidden=true};
+$('#lnew').onclick=()=>{disconnect();lk={role:'desktop',room:rid(16)};lsave();lqr();lstat();desk()};
+$('#rcam').onclick=()=>camStart('remote');$('#rx').onclick=()=>{if(!confirm('Ye mobile ab scanner nahi rahega. Theek hai?'))return;camStop();disconnect();lk=null;rq=[];lsave();remoteUI();draw()};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>sendScan(b.dataset.r));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!ws)connect();else if(isRemote())cast({t:'hi'})}});
+function fromHash(){const j=/^#jodo=([0-9a-f]{32})$/.exec(location.hash);if(!j)return false;history.replaceState(null,'',location.pathname+location.search);pair(j[1]);return true}
+addEventListener('hashchange',fromHash);
+if(!fromHash()&&lk){if(isRemote()){remoteUI();connect()}else desk()}
+$('#ver').textContent='Version 6';
 brand();draw();
 // Sirf web link par: phone me app ki tarah install aur bina internet ke chalna
 if(location.protocol.startsWith('http')&&'serviceWorker'in navigator){document.head.append(Object.assign(document.createElement('link'),{rel:'manifest',href:'manifest.json'}),Object.assign(document.createElement('link'),{rel:'apple-touch-icon',href:'icon-192.png'}));navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
