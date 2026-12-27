@@ -1,4 +1,4 @@
-const C='dukaan-billing-7',F=['./','manifest.json','icon-192.png','icon-512.png'];
+const C='dukaan-billing-8',F=['./','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dukaan-billing-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Network first; fall back to the saved copy when offline or after 3 seconds
