@@ -1,3 +1,3 @@
-# Dukaan Billing
+# Shop Billing
 
-Kapde ki dukaan ke liye QR scan billing. Data sirf usi phone ya computer ke browser me rehta hai.
+QR-scan billing for clothing shops. Data stays in the browser of the device you use.
