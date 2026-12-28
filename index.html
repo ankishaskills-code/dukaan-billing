@@ -51,6 +51,7 @@ input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #b9bfd3;bo
 select{font:inherit;padding:10px 12px;border:1px solid #b9bfd3;border-radius:8px;width:100%;min-height:44px;background:#fff;color:var(--ink);margin-top:4px}.bar{background:#fff4dc;padding:10px 24px;font-weight:600;text-align:center}
 dialog{border:0;border-radius:12px;padding:20px;max-width:400px;width:calc(100% - 32px);box-sizing:border-box;color:var(--ink)}dialog::backdrop{background:#0b1020aa}#sinfo{white-space:pre-line}
 #again{position:fixed;inset:0;background:#0b0e1cb0;z-index:25;display:grid;place-items:center;padding:16px}#again[hidden]{display:none}#again .card{max-width:420px;width:100%;box-sizing:border-box;margin:0;color:var(--ink)}#again p{font-size:19px;white-space:pre-line}#agn{background:#fff;color:var(--ink);border:1px solid #b9bfd3}@media print{#again{display:none!important}}
+#xch{position:fixed;inset:0;background:#0b0e1cb0;z-index:18;display:grid;place-items:center;padding:12px;overflow:auto}#xch[hidden],.sales #xopen{display:none}#xch .card{max-width:520px;width:100%;box-sizing:border-box;margin:0;color:var(--ink)}.xr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #dfe3ef}.xr>span{flex:1}.xr button{min-width:44px}.xr b{min-width:24px;text-align:center}#xbar{background:#fff4dc;border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:600}#xbar .row{margin-top:8px}.ret td{color:#a3261d}@media print{#xch{display:none!important}}
 #newv{background:#fff4dc;padding:10px 24px;font-weight:600;text-align:center}
 ol{margin:0 0 14px;padding-left:22px}.top [data-ss],.sales .top [data-ss]{display:none}@media(max-width:760px){.top #lopen{display:none}.top [data-ss]{display:block}}
 #sbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;color:var(--mut);font-weight:600}
@@ -65,12 +66,16 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 @media print{header,main,#newv,#bkbar,#cam,#link,#remote,#send{display:none!important}body{padding:0}body{background:#fff;color:#000}#print{display:block}}
 .rc{width:72mm;margin:0 auto;padding:3mm 0;font:12px/1.35 Arial,sans-serif;color:#000}
 .rc td,.rc th{padding:2px 0;border:0;font-size:12px;color:#000;vertical-align:top}.rc h2{margin:0 0 2px;font-size:20px;line-height:1.15}.rc .lg{display:block;height:17mm;max-width:60mm;margin:0 auto 2mm;object-fit:contain;filter:grayscale(1)}.rc .c{text-align:center}
-.rc hr{border:0;border-top:1px dashed #000;margin:5px 0}.rc .t td{font-size:18px;font-weight:700}
+.rc .bq svg{width:20mm;height:20mm}.rc hr{border:0;border-top:1px dashed #000;margin:5px 0}.rc .t td{font-size:18px;font-weight:700}
 .lb{width:50mm;height:25mm;padding:1.5mm;display:flex;gap:2mm;align-items:center;font:9px/1.25 Arial;overflow:hidden;break-after:page;color:#000}
 .lb:last-child{break-after:auto}.lb svg{width:21mm;height:21mm;flex:none}.lb b{font-size:11px;display:block}.lb .p{font-size:14px}
 .cc{display:grid;grid-template-columns:1fr 1fr;gap:8mm;padding:10mm}.cc div{border:2px solid #000;border-radius:4mm;padding:5mm;text-align:center;break-inside:avoid;font:700 26px Arial}.cc svg{width:50mm;height:50mm;display:block;margin:0 auto 3mm}
 </style></head><body>
 <header><div id="brand"></div><nav><button data-v="bill" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Billing</button><button data-v="items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 6.500 6 11h2v9h8v-9h2l2-4.500L15 4a3 3 0 0 1-6 0z"/></svg>Items</button><button data-v="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3"/></svg>Purchases</button><button data-v="sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Sales</button><button data-v="setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button></nav></header>
+<div id="xch" role="dialog" aria-labelledby="xh" hidden><div class="card"><b id="xh">Exchange</b>
+ <form id="xf"><p>Scan the QR on the old bill, or enter its bill number.</p><div class="row"><label>Old bill number<input id="xno" autocomplete="off"></label><button class="b">Find bill</button></div></form>
+ <div id="xs"><p id="xd"></p><p>Which items are coming back? Press + or scan the item.</p><div id="xl"></div></div>
+ <p id="xm" role="status"></p><div class="row"><button class="b" id="xok">Done, now scan new items</button><button class="b" id="xx">Close</button></div></div></div>
 <div id="again" role="alertdialog" aria-labelledby="agq" hidden><div class="card"><b id="agq">Same item again</b><p id="agt"></p><button class="b big" id="agy">Yes, add 1 more</button><button class="b big" id="agn">No, do not add</button></div></div>
 <div class="stop" id="taken" hidden><div class="card"><b>Billing is open in another tab</b><p>Only one tab can be used at a time.</p><button class="b" onclick="location.reload()">Use this tab</button></div></div>
 <div class="stop" id="nostore" hidden><div class="card"><b>Saved data could not be opened</b><p>Your data has not been deleted. Close other Billing tabs, check free disk space, then try again.</p><button class="b" onclick="location.reload()">Try again</button></div></div>
@@ -81,11 +86,12 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
  <div class="top"><div id="msg" role="status">Scan an item to begin</div><button class="b cambtn" data-cam="bill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 12h8"/></svg>Scan with camera</button><button class="b" id="lopen"><span id="ldot"></span><span id="llab">Connect phone</span></button><button class="b" data-ss>Salesperson setup</button></div>
  <div id="sbar" hidden><span id="sinfo" role="status"></span><div class="row"><button class="b" id="nchg">Change name</button><button class="b" id="supd">Update items</button></div></div>
  <dialog id="nask"><form id="nform"><b>Salesperson name</b><p>Enter the name of the person using this phone, <strong>not the customer</strong>. It is printed on every bill from this phone until you change it.</p><label>Salesperson name<input id="nin" maxlength="20" autocomplete="off" required></label><div class="row" style="margin-top:14px"><button class="b">Save</button><button class="b" type="button" id="nx">Cancel</button></div></form></dialog>
+ <div id="xbar" hidden><span id="xinfo" role="status"></span><div class="row"><button class="b" id="xedit">Change</button><button class="b red" id="xrem">Remove exchange</button></div></div>
  <div class="cols"><div class="card cart"><table><thead><tr><th>Item</th><th class="r">Pcs</th><th class="r">Rate</th><th class="r">Total</th></tr></thead><tbody id="cart"></tbody></table></div>
  <div class="pay"><div class="card"><span id="pcs"></span><div id="total"></div>
  <button class="b big upi" id="sendb">Send to counter</button><button class="b big" data-c="CMD-CASH">Cash - Print bill</button><button class="b big upi" data-c="CMD-UPI">UPI - Print bill</button><button class="b big mix" data-c="CMD-DONO">Cash + UPI</button>
  <form id="mix" hidden><label>Amount received by UPI (₹)<input id="mu" autocomplete="off" inputmode="decimal"></label><p id="mc" role="status"></p><button class="b">Print bill</button> <button class="b red" type="button" id="mx">Back</button></form></div>
- <div class="row"><button class="b" data-c="CMD-HATAO">Remove last</button><button class="b red" data-c="CMD-CANCEL">Clear all</button><button class="b" data-c="CMD-REPRINT">Reprint last bill</button></div></div></div>
+ <div class="row"><button class="b" data-c="CMD-HATAO">Remove last</button><button class="b red" data-c="CMD-CANCEL">Clear all</button><button class="b" data-c="CMD-REPRINT">Reprint last bill</button><button class="b" id="xopen">Exchange</button></div></div></div>
 </section>
 <section class="view" id="items">
  <form class="card" id="form"><b id="ft">Add new item</b><div class="row">
@@ -2447,7 +2453,7 @@ function replaceAll(d){const t=idb.transaction(['kv','bills'],'readwrite',{durab
 <script type="text/plain" id="app">
 const $=q=>document.querySelector(q);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const rs=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const rs=n=>(n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const r2=n=>Math.round(n*100)/100, norm=s=>s.trim().toUpperCase();
 let db=window.startData;delete window.startData;
 db=db||{shop:{name:'My Shop',addr:'',phone:'',gstin:''},nextCode:1004,nextBill:1,bills:[],cart:[],items:[
@@ -2469,6 +2475,34 @@ function askDraw(){$('#again').hidden=!ask;if(ask)$('#agt').textContent=ask.name
 function setAsk(a){ask=a;askDraw();if(lk&&lk.role==='desktop')state()}
 function answer(yes){if(!ask)return;if(ask.remote){ask=null;askDraw();sendScan(yes?'CMD-ASK-YES':'CMD-ASK-NO')}else scan(yes?'CMD-ASK-YES':'CMD-ASK-NO')}
 $('#agy').onclick=()=>answer(true);$('#agn').onclick=()=>answer(false);
+// ---------- Exchange. db.ret = {no,at,lines} is the credit from the old bill ----------
+const due=()=>r2(total(db.cart)-(db.ret?total(db.ret.lines):0));
+const billCode=b=>'CMD-BILL:'+b.no+':'+Math.floor(Date.parse(b.at)/1000).toString(36).toUpperCase();
+const oldBill=no=>db.bills.find(b=>b.no===no);
+const left=(o,code)=>o.lines.filter(l=>l.code===code).reduce((a,l)=>a+l.qty,0)-db.bills.reduce((a,b)=>b.ret&&!b.void&&b.ret.no===o.no?a+b.ret.lines.filter(l=>l.code===code).reduce((q,l)=>q+l.qty,0):a,0);
+let xb=null,xq={};
+const xmsg=(t,ok)=>{$('#xm').textContent=t;$('#xm').className=ok?'okt':'badt';say(t,ok);return false};
+function xShow(){camStop();$('#xch').hidden=false;$('#xf').hidden=!!xb;$('#xs').hidden=$('#xok').hidden=!xb;$('#xm').textContent='';if(!xb){$('#xno').value='';$('#xno').focus()}else{$('#xno').blur();xDraw()}}
+function xClose(){xb=null;$('#xch').hidden=true;$('#xno').blur()}
+function xDraw(){const days=Math.round((new Date().setHours(0,0,0,0)-new Date(xb.at).setHours(0,0,0,0))/864e5);
+ $('#xd').textContent='Bill '+xb.no+', '+new Date(xb.at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+(days<1?' (today)':days===1?' (yesterday)':' ('+days+' days ago)');
+ $('#xl').innerHTML=xb.lines.map((l,n)=>{const m=left(xb,l.code);return `<div class="xr"><span>${esc(l.name)} <small>${esc(l.size)}</small><br><small>${rs(l.price)}, ${m?m+' pcs can come back':'already returned'}</small></span><button class="b" data-x="${n}" data-s="-1" aria-label="Less">-</button><b>${xq[l.code]||0}</b><button class="b" data-x="${n}" data-s="1" aria-label="More">+</button></div>`}).join('')}
+function xAdd(l,s){const q=(xq[l.code]||0)+s;if(q<0)return;if(q>left(xb,l.code))return xmsg('No more pcs of '+l.name+' can come back from this bill',false);xq[l.code]=q;xDraw();xmsg(l.name+': '+q+(q>1?' pcs':' pc')+' coming back',true)}
+function xBill(b){
+ if(b.void)return say('Bill '+b.no+' was cancelled',false);
+ if(db.ret&&db.ret.no!==b.no)return say('Finish or remove the exchange for bill '+db.ret.no+' first',false);
+ if(!b.lines.some(l=>left(b,l.code)>0))return say('All items of bill '+b.no+' were already returned',false);
+ xb=b;xq={};if(db.ret)for(const l of db.ret.lines)xq[l.code]=l.qty;xShow();say('Choose the items coming back',true)}
+function xScan(c){const m=/^CMD-BILL:([^:]+):([0-9A-Z]+)$/.exec(c),b=m&&db.bills.find(x=>String(x.no)===m[1]);
+ if(!b||billCode(b)!==c)return say('This bill was not found on this computer',false);
+ if(xb&&xb!==b)return xmsg('Close this exchange first',false);if(!xb)xBill(b)}
+$('#xopen').onclick=()=>{if(db.ret)return xBill(oldBill(db.ret.no));xb=null;xShow()};$('#xedit').onclick=()=>{const o=oldBill(db.ret.no);o?xBill(o):say('The old bill was not found',false)};
+$('#xrem').onclick=()=>{db.ret=null;save();draw();say('Exchange removed',true)};$('#xx').onclick=xClose;
+$('#xf').onsubmit=e=>{e.preventDefault();const v=norm($('#xno').value);if(!v)return;let b;if(v.startsWith('CMD-BILL:'))xScan(v);else{b=db.bills.find(x=>String(x.no)===v);if(b)xBill(b);else say('Bill '+v.slice(0,20)+' was not found',false)}
+ if(!xb){$('#xm').textContent=$('#msg').textContent;$('#xm').className='badt';$('#xno').select()}};
+$('#xl').onclick=e=>{const d=e.target.dataset;if(d.x)xAdd(xb.lines[d.x],+d.s)};
+$('#xok').onclick=()=>{const L=xb.lines.filter(l=>xq[l.code]>0).map(l=>({...l,qty:xq[l.code]}));if(!L.length)return xmsg('Choose at least one item',false);
+ db.ret={no:xb.no,at:xb.at,lines:L};xClose();save();draw();say(db.cart.length?'Exchange added':'Now scan the new item',true)};
 function scan(raw){
  let c=norm(raw),sure=false;if(!c)return;
  if(ask){const a=ask,now=Date.now();
@@ -2479,13 +2513,15 @@ function scan(raw){
   else if(c==='CMD-CANCEL')setAsk(null);
   else return say('First answer: add 1 more '+a.name+'?',false)
  }else if(c.startsWith('CMD-ASK-'))return;
+ if(xb&&!c.startsWith('CMD-BILL:')){const l=xb.lines.find(x=>x.code===c);if(l)return xAdd(l,1);return xmsg(find(c)?'This item is not on bill '+xb.no:'Press Done first',false)}
  if(c.includes('#JODO='))return say('Scan this QR with a phone camera',false);
- if(isSales()&&/^CMD-(CASH|UPI|DONO|REPRINT|CART)/.test(c))return say('Payment is at the counter. Press Send to counter',false);
+ if(isSales()&&/^CMD-(CASH|UPI|DONO|REPRINT|CART|BILL)/.test(c))return say('Payment is at the counter. Press Send to counter',false);
  if(c.startsWith('CMD-CART:'))return loadCart(c);
  if(c==='CMD-CASH'||c==='CMD-UPI')return finish(c.slice(4));
- if(c==='CMD-DONO'){if(!db.cart.length)return say('Scan an item first',false);camStop();$('#mix').hidden=false;$('#mu').value='';mixCalc();$('#mu').focus();return say('Enter the UPI amount, then press Enter',true)}
- if(c==='CMD-HATAO'){const l=db.cart.at(-1);if(!l)return say('Nothing to remove',false);if(--l.qty<1)db.cart.pop();save();draw();return say(l.name+': 1 pc removed',true)}
- if(c==='CMD-CANCEL'){db.cart=[];save();draw();return say('Bill cleared. Start a new bill',true)}
+ if(c==='CMD-DONO'){if(!db.cart.length)return say('Scan an item first',false);if(due()<=0)return say('Nothing to collect. Use Cash or UPI',false);camStop();$('#mix').hidden=false;$('#mu').value='';mixCalc();$('#mu').focus();return say('Enter the UPI amount, then press Enter',true)}
+ if(c.startsWith('CMD-BILL:'))return xScan(c);
+ if(c==='CMD-HATAO'){const l=db.cart.at(-1);if(!l&&db.ret){db.ret=null;save();draw();return say('Exchange removed',true)}if(!l)return say('Nothing to remove',false);if(--l.qty<1)db.cart.pop();save();draw();return say(l.name+': 1 pc removed',true)}
+ if(c==='CMD-CANCEL'){db.cart=[];db.ret=null;save();draw();return say('Bill cleared. Start a new bill',true)}
  if(c==='CMD-REPRINT'){const b=db.bills.at(-1);if(!b)return say('No bills yet',false);say('Bill '+b.no+' reprinted',true);return receipt(b)}
  const i=find(c);if(!i)return say('Item not found. Tell the manager: '+c.slice(0,30),false);
  const had=db.cart.find(x=>x.code===c);if(had&&!sure){setAsk({code:c,name:i.name+(i.size?' ('+i.size+')':''),qty:had.qty,at:Date.now()});return say('Same item again. Add 1 more?',false)}
@@ -2494,8 +2530,8 @@ function scan(raw){
 }
 const mixClose=()=>{$('#mix').hidden=true;$('#mu').blur()};
 const paid=(b,m)=>b.pay?b.pay[m]||0:b.mode===m?b.total:0;
-const payText=b=>b.pay?'CASH '+rs(b.pay.CASH)+' + UPI '+rs(b.pay.UPI):b.mode;
-function mixCalc(){const v=$('#mu').value.trim(),t=total(db.cart),u=/^\d+(\.\d{1,2})?$/.test(v)?+v:NaN,ok=u>0&&u<t;$('#mc').textContent=ok?'Collect cash: '+rs(r2(t-u)):v?'Enter an amount between ₹0 and '+rs(t):'Total '+rs(t);return ok?{CASH:r2(t-u),UPI:u}:null}
+const payText=b=>b.ret&&!b.total?'NO PAYMENT':b.pay?'CASH '+rs(b.pay.CASH)+' + UPI '+rs(b.pay.UPI):b.mode;
+function mixCalc(){const v=$('#mu').value.trim(),t=due(),u=/^\d+(\.\d{1,2})?$/.test(v)?+v:NaN,ok=u>0&&u<t;$('#mc').textContent=ok?'Collect cash: '+rs(r2(t-u)):v?'Enter an amount between ₹0 and '+rs(t):'Total '+rs(t);return ok?{CASH:r2(t-u),UPI:u}:null}
 // Salesperson ke QR se poora bill: CMD-CART:<id>:<part>:<total paise>:<code>*<qty>,...
 function loadCart(c){
  const m=/^CMD-CART:([0-9A-F]{8}):(\d+):(\d+):([^:]+)(?::([^:]{1,400}))?$/.exec(c),bad='This QR is damaged. Create it again on the phone';if(!m)return say(bad,false);
@@ -2511,10 +2547,11 @@ function loadCart(c){
  const ph=+m[3]/100;if(ph!==sum)return say(got+' pcs added. Price changed: phone '+rs(ph)+', now '+rs(sum),false);
  say(got+' pcs '+rs(sum)+' added'+(by?' ('+by+')':''),true)}
 function finish(mode,pay){
- if(!db.cart.length)return say('Scan an item first',false);
+ if(!db.cart.length)return say(db.ret?'Scan the new item first':'Scan an item first',false);
+ if(db.ret){const o=oldBill(db.ret.no);if(!o||o.void||db.ret.lines.some(l=>l.qty>left(o,l.code)))return say('The old bill has changed. Remove the exchange and start again',false)}
  const b={no:db.nextBill++,at:new Date().toISOString(),mode,...(pay?{pay}:{}),...(db.by?{by:db.by}:{}),gstin:db.shop.gstin,lines:db.cart.map(l=>({...l,gst:l.price<=2625?5:18}))};
- b.total=total(b.lines);b.lines.forEach(l=>{const i=find(l.code);if(i)i.stock-=l.qty});
- db.bills.push(b);db.used=[...db.used,...db.loaded].slice(-2000);db.cart=[];const ok=save(b,true);draw();say('Bill '+b.no+' created. Collect '+(pay?payText(b):mode+' '+rs(b.total)),true);ok.then(x=>x?receipt(b):say('Bill NOT saved. Reload the page',false));
+ if(db.ret)b.ret=db.ret;b.total=due();if(b.ret)b.ret.lines.forEach(l=>{const i=find(l.code);if(i)i.stock+=l.qty});b.lines.forEach(l=>{const i=find(l.code);if(i)i.stock-=l.qty});
+ db.bills.push(b);db.used=[...db.used,...db.loaded].slice(-2000);db.cart=[];db.ret=null;const ok=save(b,true);draw();say('Bill '+b.no+' created. '+(b.total<0?'Give back '+mode+' '+rs(-b.total):b.total?'Collect '+(pay?payText(b):mode+' '+rs(b.total)):'No payment needed'),true);ok.then(x=>x?receipt(b):say('Bill NOT saved. Reload the page',false));
 }
 function doPrint(html,size){
  camStop();
@@ -2523,18 +2560,21 @@ function doPrint(html,size){
  s.textContent='@page{size:'+size+';margin:0}';Promise.all([...$('#print').querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>setTimeout(()=>window.print(),60));
 }
 function receipt(b){
- const s=db.shop,tax={};b.lines.forEach(l=>{tax[l.gst]=(tax[l.gst]||0)+l.price*l.qty});
+ const s=db.shop,tax={};b.lines.forEach(l=>{tax[l.gst]=(tax[l.gst]||0)+l.price*l.qty});if(b.ret)b.ret.lines.forEach(l=>{tax[l.gst]=(tax[l.gst]||0)-l.price*l.qty});
  const gst=b.gstin?'<hr><table><tr><th>GST</th><th class="r">Taxable</th><th class="r">CGST</th><th class="r">SGST</th></tr>'+Object.entries(tax).map(([g,a])=>{a=r2(a);const h=r2((a-a/(1+g/100))/2);return `<tr><td>${g}%</td><td class="r">${r2(a-2*h).toFixed(2)}</td><td class="r">${h.toFixed(2)}</td><td class="r">${h.toFixed(2)}</td></tr>`}).join('')+'</table><div>Prices include GST</div>':'';
- doPrint(`<div class="rc"><div class="c">${db.logo?`<img class="lg" alt="" src="${esc(db.logo)}">`:''}<h2>${esc(s.name)}</h2>${esc(s.addr)}${s.phone?'<br>Ph: '+esc(s.phone):''}${b.gstin?'<br>GSTIN: '+esc(b.gstin)+'<br><b>TAX INVOICE</b>':''}</div><hr>Bill No: <b>${b.no}</b><br>${new Date(b.at).toLocaleString('en-IN')}${b.by?'<br>Salesperson: <b>'+esc(b.by)+'</b>':''}${b.void?'<br><b>CANCELLED</b>':''}<hr><table><tr><th>Item</th><th class="r">Pcs</th><th class="r">Rate</th><th class="r">Total</th></tr>${b.lines.map(l=>`<tr><td>${esc(l.name)}<br>${esc(l.size)}${l.hsn?' HSN '+esc(l.hsn):''}</td><td class="r">${l.qty}</td><td class="r">${l.price}</td><td class="r">${r2(l.price*l.qty)}</td></tr>`).join('')}</table><hr><table><tr class="t"><td>TOTAL</td><td class="r">${rs(b.total)}</td></tr><tr><td>${pcs(b.lines)} pcs</td><td class="r">${b.pay?'':'Payment: '+b.mode}</td></tr>${b.pay?`<tr><td>Cash</td><td class="r">${rs(b.pay.CASH)}</td></tr><tr><td>UPI</td><td class="r">${rs(b.pay.UPI)}</td></tr>`:''}</table>${gst}<hr><div class="c">${esc(s.footer)}</div></div>`);
+ doPrint(`<div class="rc"><div class="c">${db.logo?`<img class="lg" alt="" src="${esc(db.logo)}">`:''}<h2>${esc(s.name)}</h2>${esc(s.addr)}${s.phone?'<br>Ph: '+esc(s.phone):''}${b.gstin?'<br>GSTIN: '+esc(b.gstin)+'<br><b>TAX INVOICE</b>':''}</div><hr>Bill No: <b>${b.no}</b><br>${new Date(b.at).toLocaleString('en-IN')}${b.by?'<br>Salesperson: <b>'+esc(b.by)+'</b>':''}${b.void?'<br><b>CANCELLED</b>':''}${b.ret?'<br><b>EXCHANGE of bill '+esc(b.ret.no)+'</b> ('+new Date(b.ret.at).toLocaleDateString('en-IN')+')':''}<hr><table><tr><th>Item</th><th class="r">Pcs</th><th class="r">Rate</th><th class="r">Total</th></tr>${b.lines.map(l=>`<tr><td>${esc(l.name)}<br>${esc(l.size)}${l.hsn?' HSN '+esc(l.hsn):''}</td><td class="r">${l.qty}</td><td class="r">${l.price}</td><td class="r">${r2(l.price*l.qty)}</td></tr>`).join('')}${b.ret?`<tr><td colspan="4"><b>Returned</b></td></tr>${b.ret.lines.map(l=>`<tr><td>${esc(l.name)}<br>${esc(l.size)}</td><td class="r">-${l.qty}</td><td class="r">${l.price}</td><td class="r">-${r2(l.price*l.qty)}</td></tr>`).join('')}`:''}</table><hr><table><tr class="t"><td>${b.total<0?'REFUND':b.ret?'TO PAY':'TOTAL'}</td><td class="r">${rs(Math.abs(b.total))}</td></tr><tr><td>${pcs(b.lines)} pcs</td><td class="r">${b.pay?'':b.ret&&!b.total?'No payment':(b.total<0?'Refund: ':'Payment: ')+b.mode}</td></tr>${b.pay?`<tr><td>Cash</td><td class="r">${rs(b.pay.CASH)}</td></tr><tr><td>UPI</td><td class="r">${rs(b.pay.UPI)}</td></tr>`:''}</table>${gst}<hr><div class="c">${esc(s.footer)}${b.void?'':'<div class="bq">'+qr(billCode(b))+'<br>For exchange, bring this bill</div>'}</div></div>`);
 }
 const labels=a=>doPrint(a.map(([i,n])=>`<div class="lb">${qr(i.code)}<div><b>${esc(i.name)}</b>${esc(i.size)}<b class="p">${rs(i.price)}</b>${esc(i.code.slice(0,20))}</div></div>`.repeat(n)).join(''),'50mm 25mm');
 function brand(){const n=db.shop.name||'My Shop';$('#brand').innerHTML=(db.logo?`<img alt="" src="${esc(db.logo)}">`:`<i>${esc(n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</i>`)+`<div><b>${esc(n)}</b><span>Billing</span></div>`;
  $('#lprev').hidden=!db.logo;if(db.logo)$('#lprev').src=db.logo;else $('#lprev').removeAttribute('src')}
 function draw(){
- if(!isRemote())$('#ctot').textContent=pcs(db.cart)+' pcs  '+rs(total(db.cart));
+ if(!isRemote())$('#ctot').textContent=pcs(db.cart)+' pcs  '+rs(due());
  $('#plist').innerHTML=db.purchases.map((p,n)=>`<tr><td>${esc(p.supplier||'-')}</td><td>${esc(p.no||'-')}</td><td>${new Date(p.at).toLocaleString('en-IN')}</td><td class="r">${pcs(p.lines)}</td><td class="r">${rs(p.total)}</td><td class="r"><button class="b" data-a="plabel" data-n="${n}">Print all labels</button></td></tr>`).reverse().join('');
  $('#cart').innerHTML=db.cart.slice().reverse().map(l=>`<tr><td>${esc(l.name)} <small>${esc(l.size)}</small></td><td class="r">${l.qty}</td><td class="r">${rs(l.price)}</td><td class="r">${rs(r2(l.price*l.qty))}</td></tr>`).join('');
- $('#total').textContent=rs(total(db.cart));$('#pcs').textContent=pcs(db.cart)+' pcs';
+ const du=due();if(db.ret)$('#cart').innerHTML+=db.ret.lines.map(l=>`<tr class="ret"><td>Returned: ${esc(l.name)} <small>${esc(l.size)}</small></td><td class="r">-${l.qty}</td><td class="r">${rs(l.price)}</td><td class="r">${rs(-r2(l.price*l.qty))}</td></tr>`).join('');
+ $('#xbar').hidden=!db.ret;if(db.ret)$('#xinfo').textContent='Exchange for bill '+db.ret.no+': '+pcs(db.ret.lines)+' pcs returned, '+rs(-total(db.ret.lines))+(db.cart.length?'':'. Now scan the new item.');
+ const bc=$('[data-c="CMD-CASH"]'),bu=$('[data-c="CMD-UPI"]'),lb=du<0?'Refund':'Print bill';bc.textContent='Cash - '+lb;bu.textContent='UPI - '+lb;
+ $('#total').textContent=(db.ret&&db.cart.length&&du<0?'Refund '+rs(-du):rs(du));$('#pcs').textContent=pcs(db.cart)+' pcs';
  $('#list').innerHTML=db.items.map((i,n)=>`<tr><td style="overflow-wrap:anywhere;min-width:90px">${esc(i.code)}</td><td>${esc(i.name)} <small>${esc(i.size)}</small></td><td class="r">${rs(i.price)}</td><td class="r">${i.stock}</td><td class="r"><button class="b" data-a="try" data-n="${n}">Add to bill</button> <button class="b" data-a="label" data-n="${n}">Print labels</button> <button class="b" data-a="edit" data-n="${n}">Edit</button></td></tr>`).join('');
  drawSales();
 }
@@ -2550,12 +2590,12 @@ function drawSales(){
  const names=[...new Set(R.map(b=>b.by||''))].sort();if(fl.by!=='*'&&!names.includes(fl.by))names.push(fl.by);
  $('#fs').innerHTML='<option value="*">All</option>'+names.map(x=>`<option value="=${esc(x)}">${x?esc(x):'No name (counter)'}</option>`).join('');$('#fs').value=fl.by==='*'?'*':'='+fl.by;
  const L=fl.by==='*'?R:R.filter(b=>(b.by||'')===fl.by),t=L.filter(b=>!b.void),sum=m=>r2(t.reduce((q,b)=>q+(m?paid(b,m):b.total),0));
- $('#stats').innerHTML=`<div>${fl.p==='today'?"Today's sales":'Sales'}<b>${rs(sum())}</b></div><div>Cash<b>${rs(sum('CASH'))}</b></div><div>UPI<b>${rs(sum('UPI'))}</b></div><div>Bills<b>${t.length}</b></div><div>Pcs<b>${t.reduce((q,b)=>q+pcs(b.lines),0)}</b></div>`;
- $('#bills').innerHTML=L.slice(0,300).map(b=>`<tr><td>${b.no}</td><td>${new Date(b.at).toLocaleString('en-IN')}</td><td>${b.void?'CANCELLED':payText(b)}</td><td>${esc(b.by||'-')}</td><td class="r">${pcs(b.lines)}</td><td class="r">${rs(b.total)}</td><td class="r"><button class="b" data-a="re" data-n="${b.no}">Print</button> ${b.void?'':`<button class="b red" data-a="void" data-n="${b.no}">Cancel</button>`}</td></tr>`).join('');
+ $('#stats').innerHTML=`<div>${fl.p==='today'?"Today's sales":'Sales'}<b>${rs(sum())}</b></div><div>Cash<b>${rs(sum('CASH'))}</b></div><div>UPI<b>${rs(sum('UPI'))}</b></div><div>Bills<b>${t.length}</b></div><div>Pcs<b>${t.reduce((q,b)=>q+pcs(b.lines)-(b.ret?pcs(b.ret.lines):0),0)}</b></div>`;
+ $('#bills').innerHTML=L.slice(0,300).map(b=>`<tr><td>${b.no}${b.ret?'<br><small>Exchange of '+esc(b.ret.no)+'</small>':''}</td><td>${new Date(b.at).toLocaleString('en-IN')}</td><td>${b.void?'CANCELLED':payText(b)}</td><td>${esc(b.by||'-')}</td><td class="r">${pcs(b.lines)}</td><td class="r">${rs(b.total)}</td><td class="r"><button class="b" data-a="re" data-n="${b.no}">Print</button> ${b.void?'':`<button class="b" data-a="xch" data-n="${b.no}">Exchange</button> <button class="b red" data-a="void" data-n="${b.no}">Cancel</button>`}</td></tr>`).join('');
  $('#bnote').textContent=!L.length?'No bills for this period.':L.length>300?'Showing the newest 300 of '+L.length.toLocaleString('en-IN')+' bills. The totals above include all of them.':''}
 $('#fp').onchange=e=>{fl.p=e.target.value;drawSales()};$('#fs').onchange=e=>{fl.by=e.target.value==='*'?'*':e.target.value.slice(1);drawSales()};
 $('#ff').onchange=$('#ft2').onchange=e=>{let f=$('#ff').value,t=$('#ft2').value;const own=e.target.id==='ff';if(!e.target.value)return drawSales();if(!f)f=t;if(!t)t=f;if(f>t){if(own)t=f;else f=t}fl.p='own';fl.from=f;fl.to=t;drawSales()};
-function show(v){if(v==='sales'){fl={p:'today',from:'',to:'',by:'*'};drawSales()}mixClose();camStop();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('on',e.dataset.v===v))}
+function show(v){if(!$('#xch').hidden)xClose();if(v==='sales'){fl={p:'today',from:'',to:'',by:'*'};drawSales()}mixClose();camStop();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('on',e.dataset.v===v))}
 // ---------- Camera scan ----------
 let camOn=null,camTo='bill',det;
 async function decode(src,w,h){
@@ -2581,7 +2621,7 @@ async function camStart(to){
 let edit=null,buf='',last=0;
 // QR scanner keyboard ki tarah code type karke Enter dabata hai
 document.addEventListener('keydown',e=>{
- if(!$('#bill').classList.contains('on')||!$('#mix').hidden||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(!$('#bill').classList.contains('on')||!$('#mix').hidden||e.target.id==='xno'||e.ctrlKey||e.altKey||e.metaKey)return;
  const now=Date.now();if(now-last>3000)buf='';last=now;
  if((e.key==='Enter'||e.key==='Tab')&&buf){e.preventDefault();const c=buf;buf='';scan(c)}
  else if(e.key==='Escape'&&ask)answer(false)
@@ -2596,8 +2636,10 @@ document.addEventListener('click',e=>{
  if(d.a==='plabel'){const a=db.purchases[d.n].lines.map(l=>[find(l.code),l.qty]).filter(x=>x[0]);if(confirm('Print '+a.reduce((t,x)=>t+x[1],0)+' labels?'))labels(a)}
  const bl=db.bills.find(x=>x.no==d.n);
  if(d.a==='re')receipt(bl);
- if(d.a==='void'&&confirm('Cancel bill '+bl.no+' and return its items to stock?')){bl.void=true;bl.lines.forEach(l=>{const i=find(l.code);if(i)i.stock+=l.qty});save(bl);draw()}
- if(b.closest('#bill,nav,#again'))b.blur();
+ if(d.a==='xch'){show('bill');xBill(bl)}
+ const dep=d.a==='void'&&db.bills.find(x=>!x.void&&x.ret&&x.ret.no===bl.no);if(dep)alert('Bill '+bl.no+' has an exchange. Cancel bill '+dep.no+' first.');
+ else if(d.a==='void'&&confirm('Cancel bill '+bl.no+' and return its items to stock?'+(bl.ret?' The exchange is undone too.':''))){bl.void=true;bl.lines.forEach(l=>{const i=find(l.code);if(i)i.stock+=l.qty});if(bl.ret)bl.ret.lines.forEach(l=>{const i=find(l.code);if(i)i.stock-=l.qty});save(bl);draw()}
+ if(b.closest('#bill,nav,#again,#xch'))b.blur();
 });
 $('#cx').onclick=camStop;
 $('#snap').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let c='';try{const i=await createImageBitmap(f);c=await decode(i,i.width,i.height)}catch(x){}c?got(c):camTo==='code'||camTo==='pair'?alert('QR not clear. Move closer and take the photo again.'):say('QR not clear. Move closer and take the photo again',false)};
@@ -2727,7 +2769,7 @@ function disconnect(){const w=ws;ws=null;joined=false;peerAt=0;if(w)w.close()}
 const linked=()=>joined&&Date.now()-peerAt<50000;
 setInterval(()=>{if(!ws)return;wsend('heartbeat',{},'phoenix');if(isPhone()&&!document.hidden)cast({t:'hi'});lstat()},20000);
 addEventListener('online',()=>{retry=0;connect()});
-const state=x=>cast({t:'st',pcs:pcs(db.cart),total:total(db.cart),ask:ask?{name:ask.name,qty:ask.qty}:null,...x});
+const state=x=>cast({t:'st',pcs:pcs(db.cart),total:due(),ask:ask?{name:ask.name,qty:ask.qty}:null,...x});
 function onCast(m){
  if(isPhone()&&m.t==='items')return takeItems(m);
  if(isSales())return;
@@ -2796,7 +2838,7 @@ $('#bkon').onchange=e=>{bk.on=!!e.target.value;bkSave()};
 $('#bktime').onchange=e=>{if(!e.target.value)return bkShow();bk.time=e.target.value;bk.slot=bkSlot(new Date());bkSave()};
 $('#bkdir').onclick=async()=>{let h;try{h=await showDirectoryPicker({id:'billing-backup',mode:'readwrite'})}catch(e){if(e.name!=='AbortError')alert('This folder cannot be used. Choose another one.');return}bk.dir=h;await bkSave().catch(()=>{});backup(true)};
 $('#bknow').onclick=$('#bkok').onclick=()=>backup(true);
-$('#ver').textContent='Version 17';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+$('#ver').textContent='Version 18';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const usage=()=>navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().then(e=>{$('#used').textContent=db.bills.length.toLocaleString('en-IN')+' bills saved, '+(e.usage/1048576).toFixed(1)+' MB used.'}).catch(()=>{}):0;usage();document.querySelector('nav [data-v=setup]').addEventListener('click',usage);
 brand();draw();
 // Sirf web link par: phone me app ki tarah install aur bina internet ke chalna
