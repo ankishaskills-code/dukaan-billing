@@ -103,7 +103,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
  <div class="card"><b>Backup</b><p>All data is stored in this browser on this device. Save a backup file to a USB drive or cloud drive every day. <span id="ver"></span></p><div class="row"><button class="b" id="exp">Download backup</button><label>Restore a backup<input type="file" id="imp" accept=".json"></label></div></div>
 </section>
 </main>
-<div id="link" hidden><div class="card"><b>Use a phone as the scanner</b><p>Scan this QR with the phone camera and open the link. Items scanned on the phone will then appear here. Both devices need internet.</p><div id="lqr"></div><p id="lst" role="status"></p><div class="row"><button class="b" id="lnew">New QR (disconnect phones)</button><button class="b" id="lclose">Close</button></div></div></div>
+<div id="link" hidden><div class="card"><b>Use a phone as the scanner</b><p>Scan this QR with the phone camera and open the link. Items scanned on the phone will then appear here. Both devices need internet.</p><div id="lqr"></div><p id="lst" role="status"></p><p><strong>Salesperson not at the counter?</strong> Send them this setup link. Share it only with your staff.</p><div class="row" style="margin-bottom:12px"><button class="b" id="lwa">Send on WhatsApp</button><button class="b" id="lcopy">Copy setup link</button></div><div class="row"><button class="b" id="lnew">New QR (disconnect phones)</button><button class="b" id="lclose">Close</button></div></div></div>
 <div id="remote" hidden><div class="cambar"><b>Phone scanner</b><button class="b" id="rx">Disconnect</button></div><p id="rst" role="status"></p><div class="card"><span id="rpcs"></span><div id="rtot"></div><div id="rmsg" role="status"></div></div>
 <button class="b big upi" id="rcam">Scan with camera</button><div class="rb"><button class="b big" data-r="CMD-CASH">Cash bill</button><button class="b big upi" data-r="CMD-UPI">UPI bill</button></div><button class="b" data-r="CMD-HATAO">Remove last</button>
 <div class="card" style="margin-top:18px"><b>Salesperson mode</b><p>Build the whole bill on this phone, then show one QR at the counter. The item list is copied from the desktop.</p><button class="b" id="smode">Use salesperson mode</button><p id="smsg" role="status"></p></div></div>
@@ -2629,9 +2629,9 @@ function giveItems(id){const A=db.items.map(i=>[i.code,i.name,i.size||'',i.hsn||
  P.forEach((d,n)=>setTimeout(()=>cast({t:'items',id,n,of:P.length,d}),n*60))}
 function takeItems(m){if(!want||m.id!==want.id||!Array.isArray(m.d))return;want.got[m.n]=m.d;if(want.got.filter(Boolean).length<m.of)return;clearTimeout(want.t);
  const L=want.got.flat().filter(a=>Array.isArray(a)&&typeof a[0]==='string'&&a[4]>0).map(a=>({code:a[0],name:String(a[1]),size:String(a[2]),hsn:String(a[3]),price:+a[4]}));want=null;
- if(!isSales()&&!confirm('This phone\'s own item list and current bill will be replaced by the desktop list ('+L.length+' items). Its past bills stay. Continue?'))return st('#smsg','');
+ if(!isSales()&&!confirm('This phone\'s own item list and current bill will be replaced by the desktop list ('+L.length+' items). Its past bills stay. Continue?')){delete lk.auto;lsave();return st('#smsg','')}
  db.items=L;if(!isSales())db.cart=[];else for(const l of db.cart){const i=find(l.code);if(i)l.price=i.price}
- lk.sales=true;lk.at=Date.now();lsave();save();camStop();remoteUI();salesUI();$('#sinfo').className='';show('bill');draw();if(!db.cart.length)say('Scan the customer\'s items',true)}
+ delete lk.auto;lk.sales=true;lk.at=Date.now();lsave();save();camStop();remoteUI();salesUI();$('#sinfo').className='';show('bill');draw();if(!db.cart.length)say('Scan the customer\'s items',true)}
 function openSend(){if(!db.cart.length)return say('Scan an item first',false);
  if(!lk.name){const n=(prompt('Your name (printed on the bill)')||'').trim().slice(0,20);if(!n)return say('Enter your name to continue',false);lk.name=n;lsave();salesUI()}
 camStop();if(!db.sendId){db.sendId=rid(4).toUpperCase();save()}
@@ -2659,7 +2659,7 @@ const state=x=>cast({t:'st',pcs:pcs(db.cart),total:total(db.cart),...x});
 function onCast(m){
  if(isPhone()&&m.t==='items')return takeItems(m);
  if(isSales())return;
- if(isRemote()){if(m.t!=='st')return;peerAt=Date.now();$('#rpcs').textContent=m.pcs+' pcs';$('#rtot').textContent=rs(+m.total||0);$('#ctot').textContent=m.pcs+' pcs  '+rs(+m.total||0);if(m.id){rshow(String(m.msg),m.ok);if(wait&&wait.id===m.id)wait.done(true)}if(autoSales){autoSales=false;askItems()}return lstat()}
+ if(isRemote()){if(m.t!=='st')return;peerAt=Date.now();$('#rpcs').textContent=m.pcs+' pcs';$('#rtot').textContent=rs(+m.total||0);$('#ctot').textContent=m.pcs+' pcs  '+rs(+m.total||0);if(m.id){rshow(String(m.msg),m.ok);if(wait&&wait.id===m.id)wait.done(true)}if(lk.auto)askItems();return lstat()}
  if(m.t==='hi'){peerAt=Date.now();state();return lstat()}
  if(m.t==='items?'&&typeof m.id==='string'){peerAt=Date.now();lstat();return giveItems(m.id)}
  if(m.t!=='scan'||typeof m.id!=='string'||typeof m.code!=='string'||m.code.length>2000)return;
@@ -2675,30 +2675,32 @@ async function pump(){if(busy)return;busy=true;
   wait=null;rq.shift();if(!ok){rq=[];rshow('No reply from the desktop. Check there whether the item was added, and close any print window.',false)}}
  busy=false}
 function lstat(){const on=linked();if(isSales())return;
- if(isRemote()){$('#rst').textContent=on?'Connected to desktop':joined?'Open the Billing page on the desktop':'Connecting...';$('#rst').className=on?'okt':'badt'}
+ if(isRemote()){$('#rst').textContent=on?'Connected to desktop':joined?lk.auto?'Waiting for the counter. Keep Billing open there.':'Open the Billing page on the desktop':'Connecting...';$('#rst').className=on?'okt':'badt'}
  else{$('#ldot').className=on?'on':'';$('#llab').textContent=on?'Phone connected':'Connect phone';$('#lst').textContent=on?'Phone connected. Start scanning.':!lk?'':!joined?'Connecting...':'Waiting for the phone...';$('#lst').className=on?'okt':''}}
 const lsave=()=>lk?localStorage.setItem(LKEY,JSON.stringify(lk)):localStorage.removeItem(LKEY);
 function lqr(){$('#lqr').innerHTML=qr(WEB+'#jodo='+lk.room)}
-let autoSales=false;
-function pair(room,sales){autoSales=!!sales;if(lk&&lk.role==='desktop'&&lk.room===room)return say('Scan this QR from another phone',false);disconnect();lk={role:'mobile',room};lsave();remoteUI();salesUI();connect()}
+function pair(room,sales){if(lk&&lk.role==='desktop'&&lk.room===room)return say('Scan this QR from another phone',false);disconnect();lk={role:'mobile',room,...(sales?{auto:true}:{})};lsave();remoteUI();salesUI();connect()}
 function remoteUI(){$('#remote').hidden=!isRemote();$('#rpcs').textContent='0 pcs';$('#rtot').textContent=rs(0);$('#rmsg').textContent='';lstat()}
 let held=false;
 // Ek hi computer par do tab khule hon to scan sirf ek tab me jaye
 function desk(){if(held)return connect();if(!navigator.locks){held=true;return connect()}navigator.locks.request('dukaan-link',{ifAvailable:true},l=>{if(!l){$('#lst').textContent='Billing is also open in another tab. Close it and refresh this page.';return}held=true;connect();return new Promise(()=>{})})}
 $('#lopen').onclick=()=>{if(!lk){lk={role:'desktop',room:rid(16)};lsave()}lqr();$('#link').hidden=false;lstat();desk()};
+const slink=()=>WEB+'#sales='+lk.room;
+$('#lwa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Billing setup for salesperson. Open this link in Chrome on your phone: '+slink()),'_blank','noopener');
+$('#lcopy').onclick=()=>navigator.clipboard.writeText(slink()).then(()=>{$('#lcopy').textContent='Copied';setTimeout(()=>$('#lcopy').textContent='Copy setup link',2000)}).catch(()=>prompt('Copy this link',slink()));
 $('#lclose').onclick=()=>{$('#link').hidden=true};
 $('#lnew').onclick=()=>{disconnect();lk={role:'desktop',room:rid(16)};lsave();lqr();lstat();desk()};
 $('#rcam').onclick=()=>camStart('remote');$('#rx').onclick=()=>{if(!confirm('This phone will stop working as a scanner. Continue?'))return;camStop();disconnect();lk=null;rq=[];lsave();remoteUI();draw()};
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>sendScan(b.dataset.r));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!ws)connect();else if(isPhone())cast({t:'hi'})}});
-function fromHash(){const j=/^#jodo=([0-9a-f]{32})$/.exec(location.hash);if(!j)return false;history.replaceState(null,'',location.pathname+location.search);pair(j[1]);return true}
+function fromHash(){const j=/^#(?:jodo|(sales))=([0-9a-f]{32})$/.exec(location.hash);if(!j)return false;history.replaceState(null,'',location.pathname+location.search);pair(j[2],!!j[1]);return true}
 addEventListener('hashchange',fromHash);
 if(!fromHash()&&lk){if(isPhone()){remoteUI();salesUI();connect()}else desk()}
 document.querySelectorAll('[data-ss]').forEach(b=>b.onclick=()=>camStart('pair'));$('#smode').onclick=askItems;$('#supd').onclick=askItems;$('#sendb').onclick=openSend;$('#sback').onclick=closeSend;$('#snext').onclick=()=>{pi=(pi+1)%parts.length;drawSend()};
 $('#sdone').onclick=()=>{if(!confirm('Has the counter scanned this bill? It will be cleared from this phone.'))return;closeSend();db.cart=[];save();draw();say('Scan the next customer\'s items',true)};
 $('#snsave').onclick=()=>{const n=$('#sname').value.trim();if(!n)return alert('Enter a name');lk.name=n;lsave();salesUI();alert('Saved')};
 $('#sstop').onclick=()=>{if(!confirm('Stop salesperson mode on this phone?'))return;disconnect();lk=null;lsave();remoteUI();salesUI();show('bill')};
-$('#ver').textContent='Version 11';
+$('#ver').textContent='Version 12';
 brand();draw();
 // Sirf web link par: phone me app ki tarah install aur bina internet ke chalna
 if(location.protocol.startsWith('http')&&'serviceWorker'in navigator){document.head.append(Object.assign(document.createElement('link'),{rel:'manifest',href:'manifest.json'}),Object.assign(document.createElement('link'),{rel:'apple-touch-icon',href:'icon-192.png'}));const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('#newv').hidden=false});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
