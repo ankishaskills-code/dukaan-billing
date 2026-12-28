@@ -101,7 +101,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
  <button class="b" id="addl">+ Add line</button><p id="chk" role="status"></p><button class="b big" id="psave">3. Save to stock</button></div></div>
  <div class="card"><b>Past supplier invoices</b><table><thead><tr><th>Supplier</th><th>Invoice no.</th><th>Saved on</th><th class="r">Pcs</th><th class="r">Total</th><th></th></tr></thead><tbody id="plist"></tbody></table></div>
 </section>
-<section class="view" id="sales"><div class="card stats" id="stats"></div><div class="card"><table><thead><tr><th>Bill</th><th>Time</th><th>Payment</th><th>Salesperson</th><th class="r">Pcs</th><th class="r">Total</th><th></th></tr></thead><tbody id="bills"></tbody></table></div></section>
+<section class="view" id="sales"><div class="card"><div class="row"><label>Period<select id="fp"><option value="today">Today</option><option value="yday">Yesterday</option><option value="week">Last 7 days</option><option value="month">This month</option><option value="last">Last month</option><option value="all">All bills</option><option value="own" hidden>Chosen dates</option></select></label><label>From<input type="date" id="ff"></label><label>To<input type="date" id="ft2"></label><label>Salesperson<select id="fs"></select></label></div></div><div class="card stats" id="stats"></div><div class="card"><table><thead><tr><th>Bill</th><th>Time</th><th>Payment</th><th>Salesperson</th><th class="r">Pcs</th><th class="r">Total</th><th></th></tr></thead><tbody id="bills"></tbody></table><p id="bnote" role="status"></p></div></section>
 <section class="view" id="setup">
  <form class="card" id="shop"><b>Shop details (printed on the bill)</b><div class="row"><label>Name<input name="name" required></label><label>Address<input name="addr"></label><label>Phone<input name="phone"></label><label>GSTIN (leave blank if none)<input name="gstin"></label><label>Footer line on the bill<input name="footer" maxlength="120"></label><button class="b">Save</button></div></form>
  <div class="card" id="ssetc"><b>Salesperson phone</b><ol><li>On the counter computer, open Billing and press Connect phone. A QR appears.</li><li>On the salesperson's phone, press the button below and scan that QR.</li></ol><button class="b" data-ss>Set up this phone for a salesperson</button></div>
@@ -2536,11 +2536,26 @@ function draw(){
  $('#cart').innerHTML=db.cart.slice().reverse().map(l=>`<tr><td>${esc(l.name)} <small>${esc(l.size)}</small></td><td class="r">${l.qty}</td><td class="r">${rs(l.price)}</td><td class="r">${rs(r2(l.price*l.qty))}</td></tr>`).join('');
  $('#total').textContent=rs(total(db.cart));$('#pcs').textContent=pcs(db.cart)+' pcs';
  $('#list').innerHTML=db.items.map((i,n)=>`<tr><td style="overflow-wrap:anywhere;min-width:90px">${esc(i.code)}</td><td>${esc(i.name)} <small>${esc(i.size)}</small></td><td class="r">${rs(i.price)}</td><td class="r">${i.stock}</td><td class="r"><button class="b" data-a="try" data-n="${n}">Add to bill</button> <button class="b" data-a="label" data-n="${n}">Print labels</button> <button class="b" data-a="edit" data-n="${n}">Edit</button></td></tr>`).join('');
- const day=new Date().setHours(0,0,0,0),t=[];for(let n=db.bills.length;n--&&Date.parse(db.bills[n].at)>=day;)if(!db.bills[n].void)t.push(db.bills[n]);const sum=m=>r2(t.reduce((a,b)=>a+(m?paid(b,m):b.total),0));
- $('#stats').innerHTML=`<div>Today's sales<b>${rs(sum())}</b></div><div>Cash<b>${rs(sum('CASH'))}</b></div><div>UPI<b>${rs(sum('UPI'))}</b></div><div>Bills<b>${t.length}</b></div>`;
- $('#bills').innerHTML=db.bills.slice(-200).reverse().map(b=>`<tr><td>${b.no}</td><td>${new Date(b.at).toLocaleString('en-IN')}</td><td>${b.void?'CANCELLED':payText(b)}</td><td>${esc(b.by||'-')}</td><td class="r">${pcs(b.lines)}</td><td class="r">${rs(b.total)}</td><td class="r"><button class="b" data-a="re" data-n="${b.no}">Print</button> ${b.void?'':`<button class="b red" data-a="void" data-n="${b.no}">Cancel</button>`}</td></tr>`).join('');
+ drawSales();
 }
-function show(v){mixClose();camStop();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('on',e.dataset.v===v))}
+// ---------- Sales filter. Dates are local days, both ends included ----------
+let fl={p:'today',from:'',to:'',by:'*'};
+const isoDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function range(){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=n.getDate(),D=(a,b,c)=>isoDay(new Date(a,b,c)),t=D(y,m,d);
+ return{today:[t,t],yday:[D(y,m,d-1),D(y,m,d-1)],week:[D(y,m,d-6),t],month:[D(y,m,1),t],last:[D(y,m-1,1),D(y,m,0)],all:['',''],own:[fl.from,fl.to]}[fl.p]}
+function drawSales(){
+ const[from,to]=range(),a=from?+new Date(from+'T00:00'):-Infinity,z=to?new Date(to+'T00:00').setHours(24):Infinity,R=[];
+ for(let n=db.bills.length;n--;){const b=db.bills[n],x=Date.parse(b.at);if(x>=a&&x<z)R.push(b);else if(fl.p==='today'&&x<a)break}
+ $('#fp').value=fl.p;$('#ff').value=from;$('#ft2').value=to;
+ const names=[...new Set(R.map(b=>b.by||''))].sort();if(fl.by!=='*'&&!names.includes(fl.by))names.push(fl.by);
+ $('#fs').innerHTML='<option value="*">All</option>'+names.map(x=>`<option value="=${esc(x)}">${x?esc(x):'No name (counter)'}</option>`).join('');$('#fs').value=fl.by==='*'?'*':'='+fl.by;
+ const L=fl.by==='*'?R:R.filter(b=>(b.by||'')===fl.by),t=L.filter(b=>!b.void),sum=m=>r2(t.reduce((q,b)=>q+(m?paid(b,m):b.total),0));
+ $('#stats').innerHTML=`<div>${fl.p==='today'?"Today's sales":'Sales'}<b>${rs(sum())}</b></div><div>Cash<b>${rs(sum('CASH'))}</b></div><div>UPI<b>${rs(sum('UPI'))}</b></div><div>Bills<b>${t.length}</b></div><div>Pcs<b>${t.reduce((q,b)=>q+pcs(b.lines),0)}</b></div>`;
+ $('#bills').innerHTML=L.slice(0,300).map(b=>`<tr><td>${b.no}</td><td>${new Date(b.at).toLocaleString('en-IN')}</td><td>${b.void?'CANCELLED':payText(b)}</td><td>${esc(b.by||'-')}</td><td class="r">${pcs(b.lines)}</td><td class="r">${rs(b.total)}</td><td class="r"><button class="b" data-a="re" data-n="${b.no}">Print</button> ${b.void?'':`<button class="b red" data-a="void" data-n="${b.no}">Cancel</button>`}</td></tr>`).join('');
+ $('#bnote').textContent=!L.length?'No bills for this period.':L.length>300?'Showing the newest 300 of '+L.length.toLocaleString('en-IN')+' bills. The totals above include all of them.':''}
+$('#fp').onchange=e=>{fl.p=e.target.value;drawSales()};$('#fs').onchange=e=>{fl.by=e.target.value==='*'?'*':e.target.value.slice(1);drawSales()};
+$('#ff').onchange=$('#ft2').onchange=e=>{let f=$('#ff').value,t=$('#ft2').value;const own=e.target.id==='ff';if(!e.target.value)return drawSales();if(!f)f=t;if(!t)t=f;if(f>t){if(own)t=f;else f=t}fl.p='own';fl.from=f;fl.to=t;drawSales()};
+function show(v){if(v==='sales'){fl={p:'today',from:'',to:'',by:'*'};drawSales()}mixClose();camStop();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('on',e.dataset.v===v))}
 // ---------- Camera scan ----------
 let camOn=null,camTo='bill',det;
 async function decode(src,w,h){
@@ -2781,7 +2796,7 @@ $('#bkon').onchange=e=>{bk.on=!!e.target.value;bkSave()};
 $('#bktime').onchange=e=>{if(!e.target.value)return bkShow();bk.time=e.target.value;bk.slot=bkSlot(new Date());bkSave()};
 $('#bkdir').onclick=async()=>{let h;try{h=await showDirectoryPicker({id:'billing-backup',mode:'readwrite'})}catch(e){if(e.name!=='AbortError')alert('This folder cannot be used. Choose another one.');return}bk.dir=h;await bkSave().catch(()=>{});backup(true)};
 $('#bknow').onclick=$('#bkok').onclick=()=>backup(true);
-$('#ver').textContent='Version 16';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+$('#ver').textContent='Version 17';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const usage=()=>navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().then(e=>{$('#used').textContent=db.bills.length.toLocaleString('en-IN')+' bills saved, '+(e.usage/1048576).toFixed(1)+' MB used.'}).catch(()=>{}):0;usage();document.querySelector('nav [data-v=setup]').addEventListener('click',usage);
 brand();draw();
 // Sirf web link par: phone me app ki tarah install aur bina internet ke chalna
