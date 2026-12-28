@@ -52,6 +52,7 @@ select{font:inherit;padding:10px 12px;border:1px solid #b9bfd3;border-radius:8px
 dialog{border:0;border-radius:12px;padding:20px;max-width:400px;width:calc(100% - 32px);box-sizing:border-box;color:var(--ink)}dialog::backdrop{background:#0b1020aa}#sinfo{white-space:pre-line}
 #again{position:fixed;inset:0;background:#0b0e1cb0;z-index:25;display:grid;place-items:center;padding:16px}#again[hidden]{display:none}#again .card{max-width:420px;width:100%;box-sizing:border-box;margin:0;color:var(--ink)}#again p{font-size:19px;white-space:pre-line}#agn{background:#fff;color:var(--ink);border:1px solid #b9bfd3}@media print{#again{display:none!important}}
 #xch{position:fixed;inset:0;background:#0b0e1cb0;z-index:18;display:grid;place-items:center;padding:12px;overflow:auto}#xch[hidden],.sales #xopen{display:none}#xch .card{max-width:520px;width:100%;box-sizing:border-box;margin:0;color:var(--ink)}.xr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #dfe3ef}.xr>span{flex:1}.xr button{min-width:44px}.xr b{min-width:24px;text-align:center}#xbar{background:#fff4dc;border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:600}#xbar .row{margin-top:8px}.ret td{color:#a3261d}@media print{#xch{display:none!important}}
+.mx{overflow-x:auto}.mx table{width:auto;min-width:60%}.mx td,.mx th{text-align:center;padding:8px 10px;font-variant-numeric:tabular-nums}.mx th:first-child{text-align:left}.mx input{width:72px;text-align:center;margin:0}.lo{background:#fff0cf;font-weight:700}.no{background:#fbe4e1;color:var(--bad);font-weight:700}.gh{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.gh b{font-size:19px}
 #newv{background:#fff4dc;padding:10px 24px;font-weight:600;text-align:center}
 ol{margin:0 0 14px;padding-left:22px}.top [data-ss],.sales .top [data-ss]{display:none}@media(max-width:760px){.top #lopen{display:none}.top [data-ss]{display:block}}
 #sbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;color:var(--mut);font-weight:600}
@@ -71,7 +72,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 .lb:last-child{break-after:auto}.lb svg{width:21mm;height:21mm;flex:none}.lb b{font-size:11px;display:block}.lb .p{font-size:14px}
 .cc{display:grid;grid-template-columns:1fr 1fr;gap:8mm;padding:10mm}.cc div{border:2px solid #000;border-radius:4mm;padding:5mm;text-align:center;break-inside:avoid;font:700 26px Arial}.cc svg{width:50mm;height:50mm;display:block;margin:0 auto 3mm}
 </style></head><body>
-<header><div id="brand"></div><nav><button data-v="bill" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Billing</button><button data-v="items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 6.500 6 11h2v9h8v-9h2l2-4.500L15 4a3 3 0 0 1-6 0z"/></svg>Items</button><button data-v="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3"/></svg>Purchases</button><button data-v="sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Sales</button><button data-v="setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button></nav></header>
+<header><div id="brand"></div><nav><button data-v="bill" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Billing</button><button data-v="items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 6.500 6 11h2v9h8v-9h2l2-4.500L15 4a3 3 0 0 1-6 0z"/></svg>Inventory</button><button data-v="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3"/></svg>Purchases</button><button data-v="sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Sales</button><button data-v="setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button></nav></header>
 <div id="xch" role="dialog" aria-labelledby="xh" hidden><div class="card"><b id="xh">Exchange</b>
  <form id="xf"><p>Scan the QR on the old bill, or enter its bill number.</p><div class="row"><label>Old bill number<input id="xno" autocomplete="off"></label><button class="b">Find bill</button></div></form>
  <div id="xs"><p id="xd"></p><p>Which items are coming back? Press + or scan the item.</p><div id="xl"></div></div>
@@ -97,7 +98,13 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
  <form class="card" id="form"><b id="ft">Add new item</b><div class="row">
  <label>QR / barcode (blank = auto)<input name="code" maxlength="500"></label><button class="b" type="button" data-cam="code">Camera</button><label>Name<input name="name" required maxlength="40"></label><label>Size / colour<input name="size" maxlength="20"></label><label>HSN<input name="hsn" maxlength="8"></label>
  <label>Selling price incl. GST (₹)<input name="price" type="number" min="1" step="0.01" required></label><label>Quantity<input name="stock" type="number" step="1" value="1" required></label><button class="b">Save</button></div></form>
- <div class="card"><table><thead><tr><th>Code</th><th>Item</th><th class="r">Rate</th><th class="r">Stock</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+ <form class="card" id="gform"><b>Add many sizes and colours at once</b><button class="b" type="button" id="gopen">Open size and colour table</button>
+ <div id="gbox" hidden><div class="row"><label>Name<input id="gn" required maxlength="40"></label><label>Selling price incl. GST (₹)<input id="gp" type="number" min="1" step="0.01" required></label><label>HSN<input id="gh" maxlength="8"></label></div>
+ <div class="row" style="margin-top:12px"><label>Sizes, separated by commas<input id="gs" value="S, M, L, XL"></label><label>Colours, separated by commas<input id="gc" placeholder="Blue, White"></label></div>
+ <p>Enter the pcs in the table. A box left blank creates no item.</p><div class="mx" id="gt"></div><p id="gm" role="status"></p><div class="row"><button class="b">Save all</button><button class="b" type="button" id="gx">Close</button></div></div></form>
+ <div class="card stats" id="istats"></div>
+ <div class="card"><div class="row"><label>Search<input id="iq" type="search" placeholder="Name, size, colour or code" autocomplete="off"></label><label>Show<select id="if"><option value="all">All items</option><option value="low">Low or finished</option><option value="out">Finished only</option></select></label><label>Low stock means<select id="il"><option value="1">1 pc or less</option><option value="2">2 pcs or less</option><option value="3">3 pcs or less</option><option value="5">5 pcs or less</option><option value="10">10 pcs or less</option></select></label></div></div>
+ <div id="list"></div><p id="inote" role="status"></p>
 </section>
 <section class="view" id="buy">
  <div class="card"><b>1. Upload the supplier invoice</b><p>AI reads the invoice, then you review the list and save it. The photo is sent to Google Gemini over the internet. With a <b>free</b> Gemini key, Google may use the photo to improve its products, so hide names, phone numbers and GSTIN first.</p>
@@ -2575,9 +2582,48 @@ function draw(){
  $('#xbar').hidden=!db.ret;if(db.ret)$('#xinfo').textContent='Exchange for bill '+db.ret.no+': '+pcs(db.ret.lines)+' pcs returned, '+rs(-total(db.ret.lines))+(db.cart.length?'':'. Now scan the new item.');
  const bc=$('[data-c="CMD-CASH"]'),bu=$('[data-c="CMD-UPI"]'),lb=du<0?'Refund':'Print bill';bc.textContent='Cash - '+lb;bu.textContent='UPI - '+lb;
  $('#total').textContent=(db.ret&&db.cart.length&&du<0?'Refund '+rs(-du):rs(du));$('#pcs').textContent=pcs(db.cart)+' pcs';
- $('#list').innerHTML=db.items.map((i,n)=>`<tr><td style="overflow-wrap:anywhere;min-width:90px">${esc(i.code)}</td><td>${esc(i.name)} <small>${esc(i.size)}</small></td><td class="r">${rs(i.price)}</td><td class="r">${i.stock}</td><td class="r"><button class="b" data-a="try" data-n="${n}">Add to bill</button> <button class="b" data-a="label" data-n="${n}">Print labels</button> <button class="b" data-a="edit" data-n="${n}">Edit</button></td></tr>`).join('');
+ if($('#items').classList.contains('on'))drawItems();
  drawSales();
 }
+// ---------- Inventory. "L / Blue" is size L, colour Blue ----------
+const openG=new Set(),ORDER=['XXS','XS','S','M','L','XL','XXL','2XL','XXXL','3XL','4XL','5XL','6XL','FREE'];
+const split2=x=>{const k=(x||'').indexOf('/');return k<0?[(x||'').trim(),'']:[x.slice(0,k).trim(),x.slice(k+1).trim()]};
+const same=x=>x.trim().toLowerCase().replace(/\s+/g,' ');
+const sizeCmp=(a,b)=>{const x=ORDER.indexOf(a.toUpperCase()),y=ORDER.indexOf(b.toUpperCase());return x>=0&&y>=0?x-y:x>=0?-1:y>=0?1:a.localeCompare(b,'en',{numeric:true})};
+const cls=n=>n<=0?'no':n<=(db.low||2)?'lo':'';
+function matrix(G){const S=new Map(),C=new Map(),V=new Map();
+ for(const[i]of G){const[a,b]=split2(i.size),x=same(a),y=same(b);if(!S.has(x))S.set(x,a);if(!C.has(y))C.set(y,b);V.set(x+'|'+y,(V.get(x+'|'+y)||0)+i.stock)}
+ const X=[...S].sort((a,b)=>sizeCmp(a[1],b[1])),Y=[...C],sum=f=>[...V].filter(([k])=>f(k)).reduce((a,x)=>a+x[1],0);
+ return `<div class="mx"><table><thead><tr><th></th>${X.map(x=>`<th>${esc(x[1]||'-')}</th>`).join('')}<th>Total</th></tr></thead><tbody>${Y.map(y=>`<tr><th>${esc(y[1]||(Y.length>1?'No colour':'Stock'))}</th>${X.map(x=>{const v=V.get(x[0]+'|'+y[0]);return v===undefined?'<td><small>-</small></td>':`<td class="${cls(v)}">${v}</td>`}).join('')}<td><b>${sum(k=>k.split('|')[1]===y[0])}</b></td></tr>`).join('')}${Y.length>1?`<tr><th>Total</th>${X.map(x=>`<td><b>${sum(k=>k.split('|')[0]===x[0])}</b></td>`).join('')}<td><b>${sum(()=>true)}</b></td></tr>`:''}</tbody></table></div>`}
+const rowsOf=G=>`<table><thead><tr><th>Code</th><th>Size / colour</th><th class="r">Rate</th><th class="r">Stock</th><th></th></tr></thead><tbody>${G.map(([i,n])=>`<tr><td style="overflow-wrap:anywhere;min-width:90px">${esc(i.code)}</td><td>${esc(i.size||'-')}</td><td class="r">${rs(i.price)}</td><td class="r ${cls(i.stock)}">${i.stock}</td><td class="r"><button class="b" data-a="try" data-n="${n}">Add to bill</button> <button class="b" data-a="label" data-n="${n}">Print labels</button> <button class="b" data-a="edit" data-n="${n}">Edit</button> <button class="b red" data-a="idel" data-n="${n}">Delete</button></td></tr>`).join('')}</tbody></table>`;
+function drawItems(){
+ const low=db.low||2,A=db.items,pos=i=>Math.max(i.stock,0),val=r2(A.reduce((a,i)=>a+pos(i)*i.price,0));
+ $('#istats').innerHTML=`<div>Pcs in stock<b>${A.reduce((a,i)=>a+pos(i),0).toLocaleString('en-IN')}</b></div><div>Value at selling price<b>${rs(val)}</b></div><div>Low stock<b>${A.filter(i=>i.stock>0&&i.stock<=low).length}</b></div><div>Finished<b>${A.filter(i=>i.stock<=0).length}</b></div>`;
+ $('#il').value=String(low);
+ const w=same($('#iq').value).split(' ').filter(Boolean),f=$('#if').value,M=new Map();
+ A.forEach((i,n)=>{const k=same(i.name);if(!M.has(k))M.set(k,[]);M.get(k).push([i,n])});
+ const hit=i=>{const t=same(i.name+' '+i.size+' '+i.code);return w.every(x=>t.includes(x))},ok=i=>hit(i)&&(f==='all'||i.stock<=(f==='out'?0:low));
+ const L=[...M].filter(([,G])=>G.some(([i])=>ok(i)));
+ $('#list').innerHTML=L.slice(0,100).map(([k,G])=>{const P=G.map(x=>x[0].price),a=Math.min(...P),b=Math.max(...P),one=G.length===1,on=one||openG.has(k);
+  return `<div class="card"><div class="gh"><div><b>${esc(G[0][0].name)}</b> <small>${rs(a)}${b>a?' to '+rs(b):''}, ${G.reduce((q,x)=>q+x[0].stock,0)} pcs</small></div>${one?'':`<button class="b" data-g="${esc(k)}" aria-expanded="${on}">${on?'Hide items':'Show items'}</button>`}</div>${one?'':matrix(G)}${on?rowsOf(w.length||f!=='all'?G.filter(x=>ok(x[0])):G):''}</div>`}).join('');
+ $('#inote').textContent=!L.length?'No items found.':L.length>100?'Showing 100 of '+L.length+' designs. Use Search to find the others.':''}
+$('#iq').oninput=$('#if').onchange=drawItems;$('#il').onchange=e=>{db.low=+e.target.value;save();drawItems()};
+$('#list').addEventListener('click',e=>{const g=e.target.dataset.g;if(g===undefined)return;openG.has(g)?openG.delete(g):openG.add(g);drawItems()});
+// Many sizes and colours at once
+const list2=v=>{const o=new Map();for(const x of v.split(',')){const t=x.trim().replace(/\s+/g,' ').replace(/\//g,'-');if(t&&!o.has(same(t)))o.set(same(t),t)}return[...o.values()]};
+function drawG(){const X=list2($('#gs').value),Y=list2($('#gc').value),old={};$('#gt').querySelectorAll('input').forEach(i=>old[i.dataset.k]=i.value);const cs=Y.length?Y:[''];
+ const bad=!X.length?'Enter at least one size, for example Free':X.length>15||Y.length>15?'Use at most 15 sizes and 15 colours at a time':[...X,...Y].some(x=>x.length>18)?'A size or colour name is too long':'';
+ st('#gm',bad,!bad);$('#gt').innerHTML=bad?'':`<table><thead><tr><th></th>${X.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${cs.map(c=>`<tr><th>${esc(c||'Pcs')}</th>${X.map(x=>{const k=x+(c?' / '+c:'');return `<td><input type="number" min="0" max="9999" step="1" inputmode="numeric" data-k="${esc(k)}" aria-label="${esc(k)}" value="${esc(old[k]||'')}"></td>`}).join('')}</tr>`).join('')}</tbody></table>`}
+$('#gs').oninput=$('#gc').oninput=drawG;
+const gShow=on=>{$('#gbox').hidden=!on;$('#gopen').hidden=on;if(on)drawG()};
+$('#gopen').onclick=()=>{gShow(true);$('#gn').focus()};$('#gx').onclick=()=>gShow(false);
+$('#gform').onsubmit=e=>{e.preventDefault();if($('#gbox').hidden)return;const name=$('#gn').value.trim(),price=r2(+$('#gp').value),hsn=$('#gh').value.trim(),Q=[...$('#gt').querySelectorAll('input')].filter(i=>i.value!=='').map(i=>[i.dataset.k,parseInt(i.value)]);
+ if(!name)return st('#gm','Enter the name',false);if(!Q.length)return st('#gm','Enter pcs in at least one box',false);
+ const key=x=>split2(x).map(same).join('|'),have=q=>db.items.find(i=>same(i.name)===same(name)&&key(i.size)===key(q)),dif=Q.map(q=>have(q[0])).find(i=>i&&i.price!==price);
+ if(dif)return st('#gm',name+' '+dif.size+' already exists at '+rs(dif.price)+'. Use the same price, or a different name for the new price.',false);
+ const P=[];let add=0,neu=0;for(const[k,q]of Q){let i=have(k);if(!i){let c;do c='D'+db.nextCode++;while(find(c));i={code:c,name,size:k,hsn,price,stock:0};db.items.push(i);neu++}else if(hsn)i.hsn=hsn;i.stock+=q;add+=q;if(q)P.push([i,q])}
+ save();$('#gt').querySelectorAll('input').forEach(i=>i.value='');gShow(false);$('#gn').value=$('#gp').value=$('#gh').value='';$('#iq').value='';$('#if').value='all';draw();
+ if(add&&confirm(add+' pcs saved, '+neu+' new items. Print '+add+' labels now?'))labels(P)};
 // ---------- Sales filter. Dates are local days, both ends included ----------
 let fl={p:'today',from:'',to:'',by:'*'};
 const isoDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -2595,7 +2641,7 @@ function drawSales(){
  $('#bnote').textContent=!L.length?'No bills for this period.':L.length>300?'Showing the newest 300 of '+L.length.toLocaleString('en-IN')+' bills. The totals above include all of them.':''}
 $('#fp').onchange=e=>{fl.p=e.target.value;drawSales()};$('#fs').onchange=e=>{fl.by=e.target.value==='*'?'*':e.target.value.slice(1);drawSales()};
 $('#ff').onchange=$('#ft2').onchange=e=>{let f=$('#ff').value,t=$('#ft2').value;const own=e.target.id==='ff';if(!e.target.value)return drawSales();if(!f)f=t;if(!t)t=f;if(f>t){if(own)t=f;else f=t}fl.p='own';fl.from=f;fl.to=t;drawSales()};
-function show(v){if(!$('#xch').hidden)xClose();if(v==='sales'){fl={p:'today',from:'',to:'',by:'*'};drawSales()}mixClose();camStop();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('on',e.dataset.v===v))}
+function show(v){if(!$('#xch').hidden)xClose();if(v==='sales'){fl={p:'today',from:'',to:'',by:'*'};drawSales()}mixClose();camStop();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('on',e.dataset.v===v));if(v==='items')drawItems()}
 // ---------- Camera scan ----------
 let camOn=null,camTo='bill',det;
 async function decode(src,w,h){
@@ -2632,6 +2678,7 @@ document.addEventListener('click',e=>{
  if(d.cam)camStart(d.cam);if(d.v)show(d.v);if(d.c)scan(d.c);
  if(d.a==='try'){show('bill');scan(db.items[d.n].code)}
  if(d.a==='edit'){edit=db.items[d.n];for(const k of['code','name','size','hsn','price','stock'])$('#form').elements[k].value=edit[k]??'';$('#form').elements.code.readOnly=true;$('#ft').textContent='Edit: '+edit.name;scrollTo(0,0)}
+ if(d.a==='idel'){const i=db.items[d.n];if(db.cart.some(l=>l.code===i.code))alert('This item is in the current bill. Finish or clear the bill first.');else if(confirm('Delete '+i.name+' '+i.size+' ('+i.code+') with '+i.stock+' pcs? Its QR labels will stop working. Past bills are kept.')){db.items.splice(d.n,1);if(edit===i){edit=null;$('#form').reset();$('#form').elements.code.readOnly=false;$('#ft').textContent='Add new item'}save();draw()}}
  if(d.a==='label'){const i=db.items[d.n],n=parseInt(prompt('How many labels?',Math.max(i.stock,1)));if(n>0)labels([[i,Math.min(n,500)]])}
  if(d.a==='plabel'){const a=db.purchases[d.n].lines.map(l=>[find(l.code),l.qty]).filter(x=>x[0]);if(confirm('Print '+a.reduce((t,x)=>t+x[1],0)+' labels?'))labels(a)}
  const bl=db.bills.find(x=>x.no==d.n);
@@ -2838,7 +2885,7 @@ $('#bkon').onchange=e=>{bk.on=!!e.target.value;bkSave()};
 $('#bktime').onchange=e=>{if(!e.target.value)return bkShow();bk.time=e.target.value;bk.slot=bkSlot(new Date());bkSave()};
 $('#bkdir').onclick=async()=>{let h;try{h=await showDirectoryPicker({id:'billing-backup',mode:'readwrite'})}catch(e){if(e.name!=='AbortError')alert('This folder cannot be used. Choose another one.');return}bk.dir=h;await bkSave().catch(()=>{});backup(true)};
 $('#bknow').onclick=$('#bkok').onclick=()=>backup(true);
-$('#ver').textContent='Version 18';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+$('#ver').textContent='Version 19';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const usage=()=>navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().then(e=>{$('#used').textContent=db.bills.length.toLocaleString('en-IN')+' bills saved, '+(e.usage/1048576).toFixed(1)+' MB used.'}).catch(()=>{}):0;usage();document.querySelector('nav [data-v=setup]').addEventListener('click',usage);
 brand();draw();
 // Sirf web link par: phone me app ki tarah install aur bina internet ke chalna
