@@ -48,6 +48,7 @@ input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #b9bfd3;bo
 #link{position:fixed;inset:0;background:#0b0e1cb0;z-index:15;display:grid;place-items:center;padding:12px;overflow:auto}#link .card{max-width:470px;margin:0}#lqr svg{display:block;width:min(270px,70vw);height:auto;margin:auto}#lst{text-align:center;font-weight:700}
 #remote{position:fixed;inset:0;background:var(--bg);z-index:10;padding:0 14px 20px;overflow:auto}#remote .cambar{padding:12px 0}#rst{margin:0 0 12px;font-weight:700}#rtot{font-size:44px;font-weight:800}#rmsg{font-size:19px;font-weight:700;min-height:1.5em}.rb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .stop{position:fixed;inset:0;background:var(--bg);z-index:30;display:grid;place-items:center;padding:16px}.stop .card{max-width:440px}
+select{font:inherit;padding:10px 12px;border:1px solid #b9bfd3;border-radius:8px;width:100%;min-height:44px;background:#fff;color:var(--ink);margin-top:4px}.bar{background:#fff4dc;padding:10px 24px;font-weight:600;text-align:center}
 #newv{background:#fff4dc;padding:10px 24px;font-weight:600;text-align:center}
 ol{margin:0 0 14px;padding-left:22px}.top [data-ss],.sales .top [data-ss]{display:none}@media(max-width:760px){.top #lopen{display:none}.top [data-ss]{display:block}}
 #sbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;color:var(--mut);font-weight:600}
@@ -59,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:6px;justify-content:space-around;z-index:6}nav button{flex-direction:column;gap:2px;font-size:12px;padding:6px 8px}
 .top{flex-direction:column}.cambtn{justify-content:center;padding:15px}.cols{grid-template-columns:minmax(0,1fr);margin-top:12px;gap:0}.pay{order:-1}#total{font-size:42px}#msg{font-size:19px;padding:12px}#cart td{font-size:17px}.cart{min-height:0}.cart:has(#cart:empty)::after{padding:30px 10px}.card{padding:14px;margin-bottom:12px}.stats{grid-template-columns:1fr 1fr}}
 #print{display:none}
-@media print{header,main,#newv,#cam,#link,#remote,#send{display:none!important}body{padding:0}body{background:#fff;color:#000}#print{display:block}}
+@media print{header,main,#newv,#bkbar,#cam,#link,#remote,#send{display:none!important}body{padding:0}body{background:#fff;color:#000}#print{display:block}}
 .rc{width:72mm;margin:0 auto;padding:3mm 0;font:12px/1.35 Arial,sans-serif;color:#000}
 .rc td,.rc th{padding:2px 0;border:0;font-size:12px;color:#000;vertical-align:top}.rc h2{margin:0 0 2px;font-size:20px;line-height:1.15}.rc .lg{display:block;height:17mm;max-width:60mm;margin:0 auto 2mm;object-fit:contain;filter:grayscale(1)}.rc .c{text-align:center}
 .rc hr{border:0;border-top:1px dashed #000;margin:5px 0}.rc .t td{font-size:18px;font-weight:700}
@@ -70,6 +71,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 <header><div id="brand"></div><nav><button data-v="bill" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Billing</button><button data-v="items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 6.500 6 11h2v9h8v-9h2l2-4.500L15 4a3 3 0 0 1-6 0z"/></svg>Items</button><button data-v="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3"/></svg>Purchases</button><button data-v="sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Sales</button><button data-v="setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button></nav></header>
 <div class="stop" id="taken" hidden><div class="card"><b>Billing is open in another tab</b><p>Only one tab can be used at a time.</p><button class="b" onclick="location.reload()">Use this tab</button></div></div>
 <div class="stop" id="nostore" hidden><div class="card"><b>Saved data could not be opened</b><p>Your data has not been deleted. Close other Billing tabs, check free disk space, then try again.</p><button class="b" onclick="location.reload()">Try again</button></div></div>
+<div class="bar" id="bkbar" hidden><span></span> <button class="b" id="bkok">Allow</button></div>
 <div id="newv" hidden>A new version is ready. <button class="b" onclick="location.reload()">Update now</button></div>
 <main>
 <section class="view on" id="bill">
@@ -103,7 +105,10 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
  <div class="card"><b>Counter cards</b><p>Print these once and stick them on the counter. The cashier scans them to print a bill.</p><button class="b" id="cards">Print counter cards</button></div>
  <div class="card"><b>Shop logo</b><p>The logo appears at the top of the screen and on every bill. Bill printers are black and white, so a simple, dark logo prints best.</p><div class="row"><img id="lprev" alt="Shop logo" hidden><label>Logo image<input type="file" id="lfile" accept="image/*"></label><button class="b red" id="lx">Remove logo</button></div></div>
  <form class="card" id="ai"><b>AI (only for reading supplier invoices)</b><p>Create a Gemini API key at aistudio.google.com and paste it here. The key stays on this device and is not included in backups. Billing works without a key.</p><div class="row"><label>Gemini API key<input name="key" type="password" autocomplete="off"></label><label>Model<input name="model" list="models"><datalist id="models"></datalist></label><button class="b">Save and test</button></div><p id="aist" role="status"></p></form>
- <div class="card"><b>Backup</b><p>All data is stored in this browser on this device. Save a backup file to a USB drive or cloud drive every day. <span id="used"></span> <span id="ver"></span></p><div class="row"><button class="b" id="exp">Download backup</button><label>Restore a backup<input type="file" id="imp" accept=".json"></label></div></div>
+ <div class="card" id="bkcard"><b>Automatic daily backup</b><p>A backup file is saved every day at this time. If the app is closed then, it is saved the next time you open it.</p>
+ <div class="row"><label>Daily backup<select id="bkon"><option value="1">On</option><option value="">Off</option></select></label><label>Time<input type="time" id="bktime"></label><button class="b" id="bkdir">Choose folder</button><button class="b" id="bknow">Back up now</button></div>
+ <p id="bkst" role="status"></p><p><small>Without a folder, files go to Downloads. For safety, choose a Google Drive or USB folder, so a computer failure cannot take the backup with it. The newest 30 automatic files are kept in the chosen folder.</small></p></div>
+ <div class="card"><b>Backup</b><p>All data is stored in this browser on this device. You can also download or restore a backup here. <span id="used"></span> <span id="ver"></span></p><div class="row"><button class="b" id="exp">Download backup</button><label>Restore a backup<input type="file" id="imp" accept=".json"></label></div></div>
 </section>
 </main>
 <div id="link" hidden><div class="card"><b>Use a phone as the scanner</b><p>Scan this QR with the phone camera and open the link. Items scanned on the phone will then appear here. Both devices need internet.</p><div id="lqr"></div><p id="lst" role="status"></p><p><strong>Salesperson not at the counter?</strong> Send them this setup link. Share it only with your staff.</p><div class="row" style="margin-bottom:12px"><button class="b" id="lwa">Send on WhatsApp</button><button class="b" id="lcopy">Copy setup link</button></div><div class="row"><button class="b" id="lnew">New QR (disconnect phones)</button><button class="b" id="lclose">Close</button></div></div></div>
@@ -2650,7 +2655,7 @@ function isRemote(){return isPhone()&&!lk.sales}
 function isSales(){return isPhone()&&!!lk.sales}
 // ---------- Salesperson mode ----------
 let want=null,parts=[],pi=0;
-function salesUI(){const on=isSales();document.body.classList.toggle('sales',on);$('#sbar').hidden=$('#scard').hidden=!on;$('#ssetc').hidden=on;$('#sname').value=on&&lk.name||'';if(on)$('#sinfo').textContent=(lk.name?lk.name+' - ':'')+db.items.length+' items'+(lk.at?', updated '+new Date(lk.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'')}
+function salesUI(){const on=isSales();document.body.classList.toggle('sales',on);$('#bkcard').hidden=on;$('#sbar').hidden=$('#scard').hidden=!on;$('#ssetc').hidden=on;$('#sname').value=on&&lk.name||'';if(on)$('#sinfo').textContent=(lk.name?lk.name+' - ':'')+db.items.length+' items'+(lk.at?', updated '+new Date(lk.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'')}
 function askItems(){if(!isPhone()||want)return;const out=isSales()?'#sinfo':'#smsg',id=rid(8);if(!joined)return st(out,'No internet. Using the saved item list.',false);
  want={id,got:[],t:setTimeout(()=>{want=null;st(out,'Item list not received. Keep Billing open on the desktop.',false)},10000)};st(out,'Getting items from the desktop...');cast({t:'items?',id})}
 function giveItems(id){const A=db.items.map(i=>[i.code,i.name,i.size||'',i.hsn||'',i.price]),P=[[]];let n=0;for(const a of A){const z=JSON.stringify(a).length*3;if(n+z>120000){P.push([]);n=0}P.at(-1).push(a);n+=z}
@@ -2726,7 +2731,33 @@ document.querySelectorAll('[data-ss]').forEach(b=>b.onclick=()=>camStart('pair')
 $('#sdone').onclick=()=>{if(!confirm('Has the counter scanned this bill? It will be cleared from this phone.'))return;closeSend();db.cart=[];save();draw();say('Scan the next customer\'s items',true)};
 $('#snsave').onclick=()=>{const n=$('#sname').value.trim();if(!n)return alert('Enter a name');lk.name=n;lsave();salesUI();alert('Saved')};
 $('#sstop').onclick=()=>{if(!confirm('Stop salesperson mode on this phone?'))return;disconnect();lk=null;lsave();remoteUI();salesUI();show('bill')};
-$('#ver').textContent='Version 13';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+// ---------- Automatic daily backup ----------
+let bk={on:true,time:'21:00'},bkBusy=false;
+const bkSave=()=>{const t=idb.transaction('kv','readwrite'),p=done(t);t.objectStore('kv').put(bk,'backup');return p};
+const two=n=>String(n).padStart(2,'0'),dayKey=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
+// The backup day starts at the chosen time: before 21:00 the latest due backup is yesterday's 21:00
+function bkSlot(now){const[h,m]=bk.time.split(':').map(Number),d=new Date(now);if(d.getHours()*60+d.getMinutes()<h*60+m)d.setDate(d.getDate()-1);return dayKey(d)+' '+bk.time}
+function bkShow(err){const b=$('#bkbar');$('#bkon').value=bk.on?'1':'';$('#bktime').value=bk.time;$('#bkdir').textContent=bk.dir?'Folder: '+bk.dir.name:'Choose folder';$('#bkdir').hidden=!window.showDirectoryPicker;
+ st('#bkst',bk.at?'Last backup: '+new Date(bk.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+', '+bk.where+'.':'No automatic backup yet.',bk.at?true:undefined);
+ b.hidden=!err;if(err)b.querySelector('span').textContent=err}
+async function bkDir(ask){if(!bk.dir)return null;const o={mode:'readwrite'};let r=bk.dir.queryPermission?await bk.dir.queryPermission(o):'granted';if(r!=='granted'&&ask)r=await bk.dir.requestPermission(o);return r==='granted'?bk.dir:null}
+async function backup(ask){
+ if(bkBusy||blockedTab)return;bkBusy=true;let err='';
+ try{const now=new Date(),slot=bkSlot(now),name='billing-auto-'+dayKey(now)+'-'+two(now.getHours())+two(now.getMinutes())+'.json',file=new Blob([JSON.stringify(db)],{type:'application/json'});let where='';
+  if(bk.dir)try{const dir=await bkDir(ask);if(dir){const h=await dir.getFileHandle(name,{create:true}),w=await h.createWritable();await w.write(file);await w.close();if((await h.getFile()).size!==file.size)throw Error('size');where='saved in '+dir.name;
+    try{const old=[];for await(const n of dir.keys())if(/^billing-auto-\d{4}-\d\d-\d\d-\d{4}\.json$/.test(n))old.push(n);old.sort();for(const n of old.slice(0,-30))await dir.removeEntry(n)}catch(e){console.warn(e)}}
+   else err='The backup folder needs your permission.'}catch(e){console.warn(e);err='The backup folder "'+bk.dir.name+'" could not be used. Is the drive connected?'}
+  if(!where){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);where='sent to Downloads'}
+  bk.slot=slot;bk.at=now.getTime();bk.where=where;await bkSave()
+ }catch(e){console.error(e);err='Automatic backup failed. Press Back up now in Settings.'}
+ bkBusy=false;bkShow(err)}
+function bkTick(){if(bk.on&&!isPhone()&&(db.bills.length||db.purchases.length)&&bk.slot!==bkSlot(new Date()))backup()}
+(async()=>{try{bk={...bk,...await req(idb.transaction('kv').objectStore('kv').get('backup'))}}catch(e){}bkShow();setTimeout(bkTick,3000);setInterval(bkTick,30000);window.bkReady=true})();
+$('#bkon').onchange=e=>{bk.on=!!e.target.value;bkSave()};
+$('#bktime').onchange=e=>{if(!e.target.value)return bkShow();bk.time=e.target.value;bk.slot=bkSlot(new Date());bkSave()};
+$('#bkdir').onclick=async()=>{let h;try{h=await showDirectoryPicker({id:'billing-backup',mode:'readwrite'})}catch(e){if(e.name!=='AbortError')alert('This folder cannot be used. Choose another one.');return}bk.dir=h;await bkSave().catch(()=>{});backup(true)};
+$('#bknow').onclick=$('#bkok').onclick=()=>backup(true);
+$('#ver').textContent='Version 14';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const usage=()=>navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().then(e=>{$('#used').textContent=db.bills.length.toLocaleString('en-IN')+' bills saved, '+(e.usage/1048576).toFixed(1)+' MB used.'}).catch(()=>{}):0;usage();document.querySelector('nav [data-v=setup]').addEventListener('click',usage);
 brand();draw();
 // Sirf web link par: phone me app ki tarah install aur bina internet ke chalna
