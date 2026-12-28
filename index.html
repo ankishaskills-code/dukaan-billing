@@ -50,6 +50,7 @@ input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #b9bfd3;bo
 .stop{position:fixed;inset:0;background:var(--bg);z-index:30;display:grid;place-items:center;padding:16px}.stop .card{max-width:440px}
 select{font:inherit;padding:10px 12px;border:1px solid #b9bfd3;border-radius:8px;width:100%;min-height:44px;background:#fff;color:var(--ink);margin-top:4px}.bar{background:#fff4dc;padding:10px 24px;font-weight:600;text-align:center}
 dialog{border:0;border-radius:12px;padding:20px;max-width:400px;width:calc(100% - 32px);box-sizing:border-box;color:var(--ink)}dialog::backdrop{background:#0b1020aa}#sinfo{white-space:pre-line}
+#again{position:fixed;inset:0;background:#0b0e1cb0;z-index:25;display:grid;place-items:center;padding:16px}#again[hidden]{display:none}#again .card{max-width:420px;width:100%;box-sizing:border-box;margin:0;color:var(--ink)}#again p{font-size:19px;white-space:pre-line}#agn{background:#fff;color:var(--ink);border:1px solid #b9bfd3}@media print{#again{display:none!important}}
 #newv{background:#fff4dc;padding:10px 24px;font-weight:600;text-align:center}
 ol{margin:0 0 14px;padding-left:22px}.top [data-ss],.sales .top [data-ss]{display:none}@media(max-width:760px){.top #lopen{display:none}.top [data-ss]{display:block}}
 #sbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;color:var(--mut);font-weight:600}
@@ -70,6 +71,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 .cc{display:grid;grid-template-columns:1fr 1fr;gap:8mm;padding:10mm}.cc div{border:2px solid #000;border-radius:4mm;padding:5mm;text-align:center;break-inside:avoid;font:700 26px Arial}.cc svg{width:50mm;height:50mm;display:block;margin:0 auto 3mm}
 </style></head><body>
 <header><div id="brand"></div><nav><button data-v="bill" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Billing</button><button data-v="items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 6.500 6 11h2v9h8v-9h2l2-4.500L15 4a3 3 0 0 1-6 0z"/></svg>Items</button><button data-v="buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3"/></svg>Purchases</button><button data-v="sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Sales</button><button data-v="setup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button></nav></header>
+<div id="again" role="alertdialog" aria-labelledby="agq" hidden><div class="card"><b id="agq">Same item again</b><p id="agt"></p><button class="b big" id="agy">Yes, add 1 more</button><button class="b big" id="agn">No, do not add</button></div></div>
 <div class="stop" id="taken" hidden><div class="card"><b>Billing is open in another tab</b><p>Only one tab can be used at a time.</p><button class="b" onclick="location.reload()">Use this tab</button></div></div>
 <div class="stop" id="nostore" hidden><div class="card"><b>Saved data could not be opened</b><p>Your data has not been deleted. Close other Billing tabs, check free disk space, then try again.</p><button class="b" onclick="location.reload()">Try again</button></div></div>
 <div class="bar" id="bkbar" hidden><span></span> <button class="b" id="bkok">Allow</button></div>
@@ -2461,8 +2463,22 @@ const qr=t=>{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({
 let ac;function beep(ok){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=ok?1100:220;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+(ok?.1:.6))}catch(e){}}
 function say(t,ok){$('#msg').textContent=t;$('#msg').className=ok?'ok':'bad';$('#cmsg').textContent=t;$('#cmsg').className=ok?'ok':'bad';beep(ok)}
 
+// An item already in the bill is never added again without an answer. {code,name,qty,at}
+let ask=null;
+function askDraw(){$('#again').hidden=!ask;if(ask)$('#agt').textContent=ask.name+'\nAlready in this bill: '+ask.qty+(ask.qty>1?' pcs':' pc')}
+function setAsk(a){ask=a;askDraw();if(lk&&lk.role==='desktop')state()}
+function answer(yes){if(!ask)return;if(ask.remote){ask=null;askDraw();sendScan(yes?'CMD-ASK-YES':'CMD-ASK-NO')}else scan(yes?'CMD-ASK-YES':'CMD-ASK-NO')}
+$('#agy').onclick=()=>answer(true);$('#agn').onclick=()=>answer(false);
 function scan(raw){
- const c=norm(raw);if(!c)return;
+ let c=norm(raw),sure=false;if(!c)return;
+ if(ask){const a=ask,now=Date.now();
+  // A scanner can also answer: the same QR scanned on purpose, not one that is still being read
+  if(c==='CMD-ASK-YES'||(c===a.code&&now-a.at>1500)){c=a.code;sure=true;setAsk(null)}
+  else if(c===a.code){a.at=now;return}
+  else if(c==='CMD-ASK-NO'||c==='CMD-HATAO'){setAsk(null);return say(a.name+' not added again. '+a.qty+(a.qty>1?' pcs':' pc')+' in the bill',true)}
+  else if(c==='CMD-CANCEL')setAsk(null);
+  else return say('First answer: add 1 more '+a.name+'?',false)
+ }else if(c.startsWith('CMD-ASK-'))return;
  if(c.includes('#JODO='))return say('Scan this QR with a phone camera',false);
  if(isSales()&&/^CMD-(CASH|UPI|DONO|REPRINT|CART)/.test(c))return say('Payment is at the counter. Press Send to counter',false);
  if(c.startsWith('CMD-CART:'))return loadCart(c);
@@ -2472,6 +2488,7 @@ function scan(raw){
  if(c==='CMD-CANCEL'){db.cart=[];save();draw();return say('Bill cleared. Start a new bill',true)}
  if(c==='CMD-REPRINT'){const b=db.bills.at(-1);if(!b)return say('No bills yet',false);say('Bill '+b.no+' reprinted',true);return receipt(b)}
  const i=find(c);if(!i)return say('Item not found. Tell the manager: '+c.slice(0,30),false);
+ const had=db.cart.find(x=>x.code===c);if(had&&!sure){setAsk({code:c,name:i.name+(i.size?' ('+i.size+')':''),qty:had.qty,at:Date.now()});return say('Same item again. Add 1 more?',false)}
  let k=db.cart.findIndex(x=>x.code===c),l=k<0?{code:c,name:i.name,size:i.size,hsn:i.hsn||'',price:i.price,qty:0}:db.cart.splice(k,1)[0];
  l.qty++;db.cart.push(l);save();draw();say(i.name+' '+rs(i.price)+' added'+(l.qty>i.stock?' (low stock)':''),true);
 }
@@ -2543,7 +2560,7 @@ async function camStart(to){
  camStop();camOn=s;const v=$('#cam video');v.srcObject=s;$('#cam').hidden=false;$('#cmsg').className='';$('#cmsg').textContent=to==='pair'?'Scan the Connect phone QR on the counter computer':'Place the QR inside the box';await v.play().catch(()=>{});
  // Ek hi QR saamne ruka rahe to ek hi baar gino; hatakar dobara dikhane par phir gino
  let prev='',seen=0;
- while(camOn===s){let c='';if(v.videoWidth){const x=boxShot(v);c=await decode(x,x.width,x.height)};if(camOn!==s)break;const now=Date.now();$('#cam .box').classList.toggle('hit',!!c);
+ while(camOn===s){if(ask){seen=Date.now();await new Promise(r=>setTimeout(r,120));continue}let c='';if(v.videoWidth){const x=boxShot(v);c=await decode(x,x.width,x.height)};if(camOn!==s)break;const now=Date.now();$('#cam .box').classList.toggle('hit',!!c);
   if(c){if(c!==prev||now-seen>1000){prev=c;seen=now;got(c)}else seen=now}
   await new Promise(r=>setTimeout(r,120))}}
 let edit=null,buf='',last=0;
@@ -2552,6 +2569,7 @@ document.addEventListener('keydown',e=>{
  if(!$('#bill').classList.contains('on')||!$('#mix').hidden||e.ctrlKey||e.altKey||e.metaKey)return;
  const now=Date.now();if(now-last>3000)buf='';last=now;
  if((e.key==='Enter'||e.key==='Tab')&&buf){e.preventDefault();const c=buf;buf='';scan(c)}
+ else if(e.key==='Escape'&&ask)answer(false)
  else if(e.key.length===1&&(e.key!==' '||buf)){e.preventDefault();buf+=e.key}
 },true);
 document.addEventListener('click',e=>{
@@ -2564,7 +2582,7 @@ document.addEventListener('click',e=>{
  const bl=db.bills.find(x=>x.no==d.n);
  if(d.a==='re')receipt(bl);
  if(d.a==='void'&&confirm('Cancel bill '+bl.no+' and return its items to stock?')){bl.void=true;bl.lines.forEach(l=>{const i=find(l.code);if(i)i.stock+=l.qty});save(bl);draw()}
- if(b.closest('#bill,nav'))b.blur();
+ if(b.closest('#bill,nav,#again'))b.blur();
 });
 $('#cx').onclick=camStop;
 $('#snap').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let c='';try{const i=await createImageBitmap(f);c=await decode(i,i.width,i.height)}catch(x){}c?got(c):camTo==='code'||camTo==='pair'?alert('QR not clear. Move closer and take the photo again.'):say('QR not clear. Move closer and take the photo again',false)};
@@ -2694,11 +2712,11 @@ function disconnect(){const w=ws;ws=null;joined=false;peerAt=0;if(w)w.close()}
 const linked=()=>joined&&Date.now()-peerAt<50000;
 setInterval(()=>{if(!ws)return;wsend('heartbeat',{},'phoenix');if(isPhone()&&!document.hidden)cast({t:'hi'});lstat()},20000);
 addEventListener('online',()=>{retry=0;connect()});
-const state=x=>cast({t:'st',pcs:pcs(db.cart),total:total(db.cart),...x});
+const state=x=>cast({t:'st',pcs:pcs(db.cart),total:total(db.cart),ask:ask?{name:ask.name,qty:ask.qty}:null,...x});
 function onCast(m){
  if(isPhone()&&m.t==='items')return takeItems(m);
  if(isSales())return;
- if(isRemote()){if(m.t!=='st')return;peerAt=Date.now();$('#rpcs').textContent=m.pcs+' pcs';$('#rtot').textContent=rs(+m.total||0);$('#ctot').textContent=m.pcs+' pcs  '+rs(+m.total||0);if(m.id){rshow(String(m.msg),m.ok);if(wait&&wait.id===m.id)wait.done(true)}if(lk.auto)askItems();return lstat()}
+ if(isRemote()){if(m.t!=='st')return;peerAt=Date.now();ask=m.ask?{remote:true,name:String(m.ask.name),qty:+m.ask.qty||1}:null;askDraw();$('#rpcs').textContent=m.pcs+' pcs';$('#rtot').textContent=rs(+m.total||0);$('#ctot').textContent=m.pcs+' pcs  '+rs(+m.total||0);if(m.id){rshow(String(m.msg),m.ok);if(wait&&wait.id===m.id)wait.done(true)}if(lk.auto)askItems();return lstat()}
  if(m.t==='hi'){peerAt=Date.now();state();return lstat()}
  if(m.t==='items?'&&typeof m.id==='string'){peerAt=Date.now();lstat();return giveItems(m.id)}
  if(m.t!=='scan'||typeof m.id!=='string'||typeof m.code!=='string'||m.code.length>2000)return;
@@ -2763,7 +2781,7 @@ $('#bkon').onchange=e=>{bk.on=!!e.target.value;bkSave()};
 $('#bktime').onchange=e=>{if(!e.target.value)return bkShow();bk.time=e.target.value;bk.slot=bkSlot(new Date());bkSave()};
 $('#bkdir').onclick=async()=>{let h;try{h=await showDirectoryPicker({id:'billing-backup',mode:'readwrite'})}catch(e){if(e.name!=='AbortError')alert('This folder cannot be used. Choose another one.');return}bk.dir=h;await bkSave().catch(()=>{});backup(true)};
 $('#bknow').onclick=$('#bkok').onclick=()=>backup(true);
-$('#ver').textContent='Version 15';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+$('#ver').textContent='Version 16';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const usage=()=>navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().then(e=>{$('#used').textContent=db.bills.length.toLocaleString('en-IN')+' bills saved, '+(e.usage/1048576).toFixed(1)+' MB used.'}).catch(()=>{}):0;usage();document.querySelector('nav [data-v=setup]').addEventListener('click',usage);
 brand();draw();
 // Sirf web link par: phone me app ki tarah install aur bina internet ke chalna
