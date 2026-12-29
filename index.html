@@ -2729,7 +2729,18 @@ $('#pp').onchange=e=>{pr.p=e.target.value;pr.m=PDEF[pr.p][1];pSave()};$('#pw').o
 $("#ptest").onclick=()=>receipt(demo());
 $('#cards').onclick=()=>doPrint('<div class="cc">'+[['CMD-CASH','CASH - Print bill'],['CMD-UPI','UPI - Print bill'],['CMD-DONO','Cash + UPI'],['CMD-HATAO','Remove last item'],['CMD-CANCEL','Clear all'],['CMD-REPRINT','Reprint last bill']].map(x=>`<div>${qr(x[0])}${x[1]}</div>`).join('')+'</div>','A4');
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='billing-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()};
-$('#imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!d.shop||!['items','bills','cart'].every(k=>Array.isArray(d[k])))throw 0;if(confirm('The current data will be replaced by the backup. Continue?')){await replaceAll(d);location.reload()}}catch(x){alert('This is not a valid backup file')}};
+// ---------- New client setup, from a link (#shop=...) or a setup file. Never deletes real items or bills ----------
+async function applySetup(x){const t=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'',shop={name:t(x.n,60),addr:t(x.a,150),phone:t(x.p,40),gstin:t(x.g,15).toUpperCase(),footer:t(x.f,120)||'Thank you! Please visit again'};if(!shop.name)throw 0;
+ if(isPhone())return alert('This phone is connected to a counter. Open the setup on the counter computer.');
+ const demo={D1001:'Cotton Shirt',D1002:'Jeans',D1003:'Party Suit'},fresh=!db.bills.length&&!db.purchases.length&&db.items.every(i=>demo[i.code]===i.name);
+ if(!confirm(fresh?'Set up this device for '+shop.name+'?':'This device already has data for '+db.shop.name+'. Only the shop details will change to '+shop.name+'. Items and bills stay. Continue?'))return;
+ db.shop=shop;if(typeof x.logo==='string'&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(x.logo)&&x.logo.length<4e6)db.logo=x.logo;else if(fresh)db.logo='';
+ if(fresh){db.items=[];db.cart=[];db.nextCode=1001}
+ if(['58','80','A5','A4'].includes(x.w))localStorage.setItem(PKEY,JSON.stringify({p:x.w,w:80,m:PDEF[x.w][1],z:1}));
+ if(await save()){alert(shop.name+' is ready. Add your items in Inventory.');location.reload()}}
+function fromShop(){const j=/^#shop=([A-Za-z0-9_-]{4,6000})$/.exec(location.hash);if(!j)return;history.replaceState(null,'',location.pathname+location.search);
+ try{const x=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));delete x.logo;applySetup(x).catch(()=>alert('This setup link is damaged. Ask for a new one.'))}catch(e){alert('This setup link is damaged. Ask for a new one.')}}
+$('#imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());e.target.value='';if(d.setup)return await applySetup(d.setup);if(!d.shop||!['items','bills','cart'].every(k=>Array.isArray(d[k])))throw 0;if(confirm('The current data will be replaced by the backup. Continue?')){await replaceAll(d);location.reload()}}catch(x){alert('This is not a valid backup file')}};
 
 // ---------- Supplier bill photo ----------
 const AIKEY='dukaan-ai-v1',GEM='https://generativelanguage.googleapis.com/v1beta/';
@@ -2888,7 +2899,7 @@ $('#rcam').onclick=()=>camStart('remote');$('#rx').onclick=()=>{if(!confirm('Thi
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>sendScan(b.dataset.r));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!ws)connect();else if(isPhone())hi()}});
 function fromHash(){const j=/^#(?:jodo|(sales))=([0-9a-f]{32})$/.exec(location.hash);if(!j)return false;history.replaceState(null,'',location.pathname+location.search);pair(j[2],!!j[1]);return true}
-addEventListener('hashchange',fromHash);
+addEventListener('hashchange',()=>{fromHash();fromShop()});setTimeout(fromShop);
 if(!fromHash()&&lk){if(isPhone()){remoteUI();salesUI();connect()}else desk()}
 document.querySelectorAll('[data-ss]').forEach(b=>b.onclick=()=>camStart('pair'));$('#smode').onclick=askItems;$('#supd').onclick=askItems;$('#sendb').onclick=openSend;$('#sback').onclick=closeSend;$('#snext').onclick=()=>{pi=(pi+1)%parts.length;drawSend()};
 $('#sdone').onclick=()=>{if(!confirm('Has the counter scanned this bill? It will be cleared from this phone.'))return;closeSend();db.cart=[];save();draw();say('Scan the next customer\'s items',true)};
@@ -2920,7 +2931,7 @@ $('#bkon').onchange=e=>{bk.on=!!e.target.value;bkSave()};
 $('#bktime').onchange=e=>{if(!e.target.value)return bkShow();bk.time=e.target.value;bk.slot=bkSlot(new Date());bkSave()};
 $('#bkdir').onclick=async()=>{let h;try{h=await showDirectoryPicker({id:'billing-backup',mode:'readwrite'})}catch(e){if(e.name!=='AbortError')alert('This folder cannot be used. Choose another one.');return}bk.dir=h;await bkSave().catch(()=>{});backup(true)};
 $('#bknow').onclick=$('#bkok').onclick=()=>backup(true);
-$('#ver').textContent='Version 22';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+$('#ver').textContent='Version 23';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const usage=()=>navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().then(e=>{$('#used').textContent=db.bills.length.toLocaleString('en-IN')+' bills saved, '+(e.usage/1048576).toFixed(1)+' MB used.'}).catch(()=>{}):0;usage();document.querySelector('nav [data-v=setup]').addEventListener('click',usage);
 brand();draw();
 // Sirf web link par: phone me app ki tarah install aur bina internet ke chalna
