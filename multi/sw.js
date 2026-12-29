@@ -1,4 +1,4 @@
-const C='multitrial-2',F=['./','manifest.json','icon-192.png','icon-512.png'];
+const C='multitrial-3',F=['./','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const old=(await caches.keys()).filter(x=>x.startsWith('multitrial-')&&x!==C);await Promise.all(old.map(x=>caches.delete(x)));await self.clients.claim();
 })()));

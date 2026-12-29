@@ -55,7 +55,7 @@ dialog{border:0;border-radius:12px;padding:20px;max-width:400px;width:calc(100% 
 .mx{overflow-x:auto}.mx table{width:auto;min-width:60%}.mx td,.mx th{text-align:center;padding:8px 10px;font-variant-numeric:tabular-nums}.mx th:first-child{text-align:left}.mx input{width:72px;text-align:center;margin:0}.lo{background:#fff0cf;font-weight:700}.no{background:#fbe4e1;color:var(--bad);font-weight:700}.gh{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.gh b{font-size:19px}
 #ssetc>div>b:first-child{display:block;font-size:19px;margin-bottom:10px}
 .phr{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);text-align:left}.phr>span:nth-child(2){flex:1}.phl h3{font-size:16px;margin:16px 0 8px;text-align:left}.phr i{width:12px;height:12px;border-radius:50%;background:#b4b9c9;flex:none}.phr i.on{background:#1c9a5b}
-#syb{font-size:14px;margin:10px 0 0;color:var(--mut)}#syb.w{color:#8a4b00;font-weight:600}#mlink{width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid #b9bfd3;border-radius:8px;margin-bottom:10px}#mlist{margin-bottom:14px}
+#syb{font-size:14px;margin:10px 0 0;color:var(--mut)}#syb.w{color:#8a4b00;font-weight:600}#mlink{width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid #b9bfd3;border-radius:8px;margin-bottom:10px}#mlist{margin-bottom:14px}.cnt nav [data-v=buy],.cnt #ai,.cnt .oo,body:not(.cnt) .so{display:none!important}
 #newv{background:#fff4dc;padding:10px 24px;font-weight:600;text-align:center}
 ol{margin:0 0 14px;padding-left:22px}.top [data-ss],.sales .top [data-ss]{display:none}.phone .top #lopen{display:none}.phone:not(.sales) .top [data-ss]{display:block}.phone .pc,body:not(.phone) .ph{display:none}
 #sbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;color:var(--mut);font-weight:600}
@@ -122,8 +122,8 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 <section class="view" id="sales"><div class="card"><div class="row"><label>Period<select id="fp"><option value="today">Today</option><option value="yday">Yesterday</option><option value="week">Last 7 days</option><option value="month">This month</option><option value="last">Last month</option><option value="all">All bills</option><option value="own" hidden>Chosen dates</option></select></label><label>From<input type="date" id="ff"></label><label>To<input type="date" id="ft2"></label><label>Salesperson<select id="fs"></select></label><label id="fcl" hidden>Counter<select id="fc"></select></label></div></div><div class="card stats" id="stats"></div><div class="card"><table><thead><tr><th>Bill</th><th>Time</th><th>Payment</th><th>Salesperson</th><th class="r">Pcs</th><th class="r">Total</th><th></th></tr></thead><tbody id="bills"></tbody></table><p id="bnote" role="status"></p></div></section>
 <section class="view" id="setup">
  <form class="card" id="shop"><b>Shop details (printed on the bill)</b><div class="row"><label>Name<input name="name" required></label><label>Address<input name="addr"></label><label>Phone<input name="phone"></label><label>GSTIN (leave blank if none)<input name="gstin"></label><label>Footer line on the bill<input name="footer" maxlength="120"></label><button class="b">Save</button></div></form>
- <div class="card" id="mcard"><b>Counters and online copy</b><div id="moff"><p>Use the same items and stock on more than one counter. Every counter keeps working without internet and updates the others when it is back.</p><form class="row" id="mform"><label>Counter link or code<input id="mcode" autocomplete="off" required></label><label>Name of this counter<input id="mname" maxlength="30" placeholder="Ground floor"></label><button class="b">Connect this computer</button></form></div>
- <div id="mon" hidden><p id="mst" role="status"></p><div id="mlist"></div><div class="row"><button class="b" id="madd">Add another counter</button><button class="b" id="mnow">Update now</button></div><div id="mnew" hidden><p style="margin-top:14px">Open this link on the other counter computer. It works once, for 7 days. Share it only with your staff.</p><textarea id="mlink" readonly rows="2" aria-label="Counter link"></textarea><div class="row"><button class="b" id="mcopy">Copy link</button><button class="b" id="mwa">Send on WhatsApp</button></div></div></div><p id="mmsg" role="status"></p></div>
+ <div class="card" id="mcard"><b>Counters and online copy</b><div id="moff"><p>Open your link here, or paste it below. Every device keeps working without internet and updates the others when it is back.</p><form class="row" id="mform"><label>Owner or counter link<input id="mcode" autocomplete="off" required></label><label>Name of this device<input id="mname" maxlength="30" placeholder="Ground floor"></label><button class="b">Connect this device</button></form></div>
+ <div id="mon" hidden><p id="mst" role="status"></p><p class="so">This is a staff counter. Supplier bills, cost prices and other counters' bills are only on the owner's device.</p><div id="mlist" class="oo"></div><div class="row"><button class="b oo" id="madd">Add a counter</button><button class="b oo" id="mownb">Add my second device</button><button class="b" id="mnow">Update now</button></div><div id="mnew" hidden><p id="mnote" style="margin-top:14px"></p><textarea id="mlink" readonly rows="2" aria-label="Counter link"></textarea><div class="row"><button class="b" id="mcopy">Copy link</button><button class="b" id="mwa">Send on WhatsApp</button></div></div></div><p id="mmsg" role="status"></p></div>
  <div class="card" id="ssetc"><div class="pc"><b>Connect a salesperson's phone</b><p>Press the button. A QR appears on this screen. Scan it with the camera of the salesperson's phone and open the link in Chrome.</p><p id="phint">To keep phones working when this computer has no internet, first connect this computer under Counters and online copy.</p><button class="b" id="spc">Show the QR for the phone</button><div class="phl"></div></div>
  <div class="ph"><b>Salesperson phone</b><ol><li>On the counter computer, open Settings and press "Show the QR for the phone".</li><li>On this phone, press the button below and scan that QR.</li></ol><button class="b" data-ss>Set up this phone for a salesperson</button></div></div>
  <div class="card" id="scard" hidden><b>Salesperson mode</b><p>This phone builds bills for the main counter. Payment and printing happen at the counter.</p><div class="row" style="margin-bottom:14px"><label>Salesperson name (printed on the bill)<input id="sname" maxlength="20"></label><button class="b" id="snsave">Save name</button></div><button class="b red" id="sstop">Stop salesperson mode</button></div>
@@ -2480,7 +2480,7 @@ let db=window.startData;delete window.startData;
 db=db||{shop:{name:'My Shop',addr:'',phone:'',gstin:''},nextCode:1004,nextBill:1,bills:[],cart:[],items:[
  {code:'D1001',name:'Cotton Shirt',size:'L / Blue',price:799,stock:10},{code:'D1002',name:'Jeans',size:'32 / Black',price:1299,stock:8},{code:'D1003',name:'Party Suit',size:'M / Maroon',price:2999,stock:3}]};
 db.purchases=db.purchases||[];db.shop={name:'',addr:'',phone:'',gstin:'',footer:'Thank you! Please visit again',...db.shop};if(db.shop.name==='Meri '+'Dukaan')db.shop.name='My Shop';if(db.shop.footer==='Dhanyavaad! '+'Phir aaiye')db.shop.footer='Thank you! Please visit again';db.logo=db.logo||'';db.used=db.used||[];db.loaded=db.loaded||[];
-function save(bill,fresh){const made=sy?record(bill,fresh):null;if(!db.cart.length){db.loaded=[];db.sendId='';db.by=''}
+function save(bill,fresh){const made=sy?record(bill,fresh):null;if(!db.cart.length){db.loaded=[];db.sendId='';db.by=''}if(db.guest&&!db.ret&&!xb)delete db.guest;
  if(blockedTab)return Promise.resolve(false);let p;try{p=write(db,bill,fresh,made&&(t=>made.forEach(o=>t.objectStore('kv').put({id:o.id,op:o.op},['out',o.n]))));if(made)p=p.then(r=>{made.forEach(o=>o.disk=true);soon();return r})}catch(e){p=Promise.reject(e)}
  return p.catch(e=>{console.error(e);alert(bill?'The bill was NOT saved. Close other Billing tabs, reload this page and try again.':'Data could not be saved. Download a backup now, then free some disk space.');return false})}
 window.stopTab=()=>{syStop=true;camStop();disconnect();lk=null};
@@ -2497,6 +2497,7 @@ const pack=S=>({items:[...S.items.values()],voids:[...S.voids],shop:S.shop,logo:
 function replay(S,o,bill){const mv=(L,s)=>L.forEach(l=>{const i=S.items.get(l.code);if(i)i.stock+=s*l.qty});
  if(o.k==='bill'){mv(o.b.lines,-1);if(o.b.ret)mv(o.b.ret.lines,1)}
  else if(o.k==='void'){if(S.voids.has(o.no))return;S.voids.add(o.no);const b=bill(o.no);if(b){mv(b.lines,1);if(b.ret)mv(b.ret.lines,-1)}}
+ else if(o.k==='mv')for(const c in o.d){const i=S.items.get(c);if(i)i.stock+=o.d[c]}
  else if(o.k==='old')o.bs.forEach(b=>b.void&&S.voids.add(b.no));
  else if(o.k==='item'){let i=S.items.get(o.code);if(!i)S.items.set(o.code,i={code:o.code,name:o.code,size:'',price:0,stock:0});for(const k in o.set)if(k!=='code'&&k!=='stock')i[k]=o.set[k];i.stock+=o.d||0}
  else if(o.k==='del')S.items.delete(o.code);
@@ -2510,19 +2511,20 @@ function record(bill,fresh,first){const add=op=>{op=copy(op);out.push({id:hex(12
  if(!V.shop||Object.keys(db.shop).some(k=>db.shop[k]!==V.shop[k]))add({k:'shop',v:db.shop});if(db.logo!==V.logo&&db.logo.length<LOGOMAX)add({k:'logo',v:db.logo});if((db.low||0)!==(V.low||0))add({k:'low',v:db.low||0});
  return out.filter(o=>!o.disk)}
 async function rpc(f,a){const r=await fetch(SYNC.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{'content-type':'application/json',apikey:SYNC.key},body:JSON.stringify(a),signal:AbortSignal.timeout(25000)}),t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok)throw Error(j&&/^mc_/.test(j.message)?j.message:'server');return j}
-const syText=e=>({mc_removed:'This counter was removed from the online copy.',mc_paused:'The online copy is paused. Contact your software provider.',mc_code:'This link is wrong, already used or older than 7 days. Get a new one.',mc_many:'Too many unused links. Use one of the earlier ones.'})[e&&e.message]||(navigator.onLine===false?'No internet.':'The online copy cannot be reached.');
+const syText=e=>({mc_removed:'This counter was removed from the online copy.',mc_paused:'The online copy is paused. Contact your software provider.',mc_code:'This link is wrong, already used or older than 7 days. Get a new one.',mc_owner:'Only the owner\'s device can do this.',mc_looks:'Too many bills were looked up. Try again after an hour.',mc_many:'Too many unused links. Use one of the earlier ones.'})[e&&e.message]||(navigator.onLine===false?'No internet.':'The online copy cannot be reached.');
 const soon=()=>{clearTimeout(syT);syT=setTimeout(sync,600)};
 async function sync(){if(!sy||syBusy||syStop||blockedTab||isPhone())return;syBusy=true;
  try{for(;;){const send=[];let z=0;for(const o of out){if(!o.disk||send.length>=200)break;z+=JSON.stringify(o.op).length;if(send.length&&z>800000)break;send.push({id:o.id,op:o.op})}
-   const r=await rpc('mc_sync',{p_token:sy.token,p_ops:send,p_after:sy.cur});if(syStop||blockedTab)return;syErr='';syAt=Date.now();if(r.ops.length)await take(r.ops);
+   const r=await rpc('mc_sync',{p_token:sy.token,p_ops:send,p_after:sy.cur});if(syStop||blockedTab)return;syErr='';syAt=Date.now();if(r.ops.length||r.cur>sy.cur)await take(r.ops,r.cur);
    if(!r.more&&!out.some(o=>o.disk))break}}
- catch(e){syErr=syText(e);if(e.broken){syStop=true;syErr='Data could not be saved. Reload this page.';alert('Data could not be saved. Free some disk space, then reload this page.')}}
+ catch(e){syErr=syText(e);if(e.message==='mc_removed')sy.gone=true;if(e.broken){syStop=true;syErr='Data could not be saved. Reload this page.';alert('Data could not be saved. Free some disk space, then reload this page.')}}
  finally{syBusy=false;syShow()}}
 // Everything up to the database write runs in one go, so it cannot mix with a bill being made
-function take(R){const S=view(sy.base),M=new Map(db.bills.map(b=>[b.no,b])),ch=new Set(),P=new Set(db.purchases.map(p=>p.id)),used=new Set(db.used),ids=new Set();let other=false;
+function take(R,cur){const S=view(sy.base),M=new Map(db.bills.map(b=>[b.no,b])),ch=new Set(),P=new Set(db.purchases.map(p=>p.id)),used=new Set(db.used),ids=new Set();let other=false;
  const put=b=>{if(!M.has(b.no)){M.set(b.no,b);db.bills.push(b)}ch.add(M.get(b.no))};
  for(const{s,id,op}of R){ids.add(id);if(op.k==='bill'){put(op.b);(op.u||[]).forEach(k=>used.add(k))}else if(op.k==='old')op.bs.forEach(put);else if(op.k==='pur'&&!P.has(op.p.id)){P.add(op.p.id);db.purchases.push(op.p)}
-  replay(S,op,no=>M.get(no));if(op.k==='void'&&M.has(op.no)){M.get(op.no).void=true;ch.add(M.get(op.no))}sy.cur=s}
+  else if(op.k==='mv'){(op.u||[]).forEach(k=>used.add(k));if(op.r&&M.has(op.r.no))db.rets=[...(db.rets||[]),op.r];if(op.x!==undefined)db.rets=(db.rets||[]).filter(r=>r.b!==op.x)}
+  replay(S,op,no=>M.get(no));if(op.k==='void'&&M.has(op.no)){M.get(op.no).void=true;ch.add(M.get(op.no))}sy.cur=s}if(cur>sy.cur)sy.cur=cur;
  const mine=out.filter(o=>ids.has(o.id));out=out.filter(o=>!ids.has(o.id));if(mine.length<R.length)other=true;
  sy.base=pack(S);V=view(sy.base);out.forEach(o=>replay(V,o.op,no=>M.get(no)));db.used=[...used].slice(-2000);
  if(other){db.items=db.items.filter(i=>V.items.has(i.code));const H=new Map(db.items.map(i=>[i.code,i]));for(const[c,v]of V.items){const i=H.get(c);if(i)Object.assign(i,v);else db.items.push({...v})}
@@ -2531,30 +2533,32 @@ function take(R){const S=view(sy.base),M=new Map(db.bills.map(b=>[b.no,b])),ch=n
   brand();draw();if(!$('#shop').contains(document.activeElement))shopForm()}
  return write(db,null,false,t=>{const k=t.objectStore('kv'),B=t.objectStore('bills');ch.forEach(b=>B.put(b));k.put(sy,'sync');mine.forEach(o=>k.delete(['out',o.n]))}).catch(e=>{e.broken=true;throw e})}
 function shopForm(){for(const k in db.shop)if($('#shop').elements[k])$('#shop').elements[k].value=db.shop[k]}
-function syShow(){const b=$('#syb');b.hidden=!sy||isPhone();$('#mcard').hidden=isPhone();$('#moff').hidden=!!sy;$('#mon').hidden=!sy;$('#phint').hidden=!!sy;if(!sy)return;const n=out.filter(o=>o.op.k==='bill').length,w=out.length?(n?n+(n>1?' bills':' bill'):'Some changes')+' waiting to go online. ':'';
- b.className=syErr?'w':'';b.textContent='Counter '+sy.letter+'. '+(syErr?syErr+' '+w+'Billing continues as normal.':w||(syAt?'Online copy is up to date.':'Connecting...'));$('#mst').textContent=b.textContent}
+function syShow(){const b=$('#syb');b.hidden=!sy||isPhone();$('#mcard').hidden=isPhone();$('#moff').hidden=!!sy&&!sy.gone;$('#mon').hidden=!sy;$('#phint').hidden=!!sy;if(!sy)return;const n=out.filter(o=>o.op.k==='bill').length,w=out.length?(n?n+(n>1?' bills':' bill'):'Some changes')+' waiting to go online. ':'';
+ b.className=syErr?'w':'';document.body.classList.toggle('cnt',!sy.owner);b.textContent=(sy.owner?'Owner device ':'Counter ')+sy.letter+'. '+(syErr?syErr+' '+w+'Billing continues as normal.':w||(syAt?'Online copy is up to date.':'Connecting...'));$('#mst').textContent=b.textContent}
 let syLoop=0;const syGo=()=>{if(sy&&!syLoop)syLoop=setInterval(()=>{sync();if(!document.hidden&&(!$('#link').hidden||$('#setup').classList.contains('on')))phList()},10000)};
-async function syList(){if(!sy)return;try{const L=await rpc('mc_counters',{p_token:sy.token});$('#mlist').innerHTML=L.map(c=>{const on=Date.now()-Date.parse(c.at)<90000;return `<div class="phr"><i class="${on?'on':''}"></i><span><b>Counter ${esc(c.letter)}${c.name?', '+esc(c.name):''}${c.me?' (this computer)':''}</b><br><small>${on?'Online now':'Last seen '+new Date(c.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></span>${c.me?'':`<button class="b red" data-mr="${esc(c.letter)}">Remove</button>`}</div>`}).join('')}catch(e){}}
+async function syList(){if(!sy||!sy.owner)return;try{const L=await rpc('mc_counters',{p_token:sy.token});$('#mlist').innerHTML=L.map(c=>{const on=Date.now()-Date.parse(c.at)<90000;return `<div class="phr"><i class="${on?'on':''}"></i><span><b>${c.owner?'Owner device':'Counter'} ${esc(c.letter)}${c.name?', '+esc(c.name):''}${c.me?' (this device)':''}</b><br><small>${on?'Online now':'Last seen '+new Date(c.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></span>${c.me?'':`<button class="b red" data-mr="${esc(c.letter)}">Remove</button>`}</div>`}).join('')}catch(e){}}
 // First counter: its items and bills become the online copy. Others: they receive the online copy.
-async function mcJoin(raw){const m=/(?:^|#counter=)([0-9a-f]{64})\s*$/.exec(raw.trim()),msg=(t,ok)=>st('#mmsg',t,ok);if(!m)return msg('This is not a counter link',false);if(sy)return msg('This computer is already connected as counter '+sy.letter,false);if(isPhone())return msg('This phone is connected to a counter as a scanner. Open the link on the counter computer.',false);
+async function mcJoin(raw){const m=/(?:^|#(?:counter|owner)=)([0-9a-f]{64})\s*$/.exec(raw.trim()),msg=(t,ok)=>st('#mmsg',t,ok);if(!m)return msg('This is not a counter link',false);if(sy&&!sy.gone)return msg('This device is already connected as '+(sy.owner?'owner device ':'counter ')+sy.letter,false);if(isPhone())return msg('This phone is a salesperson phone or scanner. Stop that first, or open the link on another device.',false);
  if(db.cart.length)return msg('Finish or clear the current bill first',false);
  const K='multitrial-join-v1';let tk=localStorage.getItem(K);if(!tk)localStorage.setItem(K,tk=hex(32));const a={p_code:m[1],p_token:tk,p_name:$('#mname').value.trim(),p_go:false};msg('Connecting...');
  try{let r=await rpc('mc_join',a);const demo={D1001:'Cotton Shirt',D1002:'Jeans',D1003:'Party Suit'},fresh=!db.bills.length&&!db.purchases.length&&db.items.every(i=>demo[i.code]===i.name);
-  if(!confirm(r.first?'Connect this computer to '+r.shop+' as the first counter?'+(fresh?'':' Its items and bills will be copied online.'):fresh?'Connect this computer to '+r.shop+'?':'This computer has its own items and bills. They will be REPLACED by those of '+r.shop+'. A backup file is downloaded first. Continue?'))return msg('');
-  if(!r.first&&!fresh)expNow();r=await rpc('mc_join',{...a,p_go:true});sy={token:tk,letter:r.letter,shop:r.shop,cur:0,base:emptyBase()};out=[];V=view(sy.base);
+  const as=r.owner?' as the OWNER\'S device? It will show supplier bills, cost prices and all sales.':' as a STAFF counter? It will not show supplier bills, cost prices or other counters\' bills. The AI key and supplier bills saved on this device are removed.';
+  if(!confirm('Connect this device to '+r.shop+as+(fresh?'':r.first?' Its items and bills will be copied online.':' This device has its own items and bills. They will be REPLACED by those of '+r.shop+'. A backup file is downloaded first.')))return msg('');
+  if(!fresh&&(!r.first||!r.owner))expNow();r=await rpc('mc_join',{...a,p_go:true});sy={token:tk,letter:r.letter,owner:!!r.owner,shop:r.shop,cur:0,base:emptyBase()};out=[];V=view(sy.base);
   if(r.first){if(fresh)db.items=[];record(null,false,true)}else{Object.assign(db,{items:[],bills:[],purchases:[],cart:[],ret:null,used:[],loaded:[],nextBill:1,nextCode:1001,logo:''})}
   if(fresh&&r.first&&db.shop.name==='My Shop')db.shop.name=r.shop,record(null,false,false);
+  db.rets=[];delete db.guest;if(!sy.owner){db.purchases=[];V.items.forEach(i=>delete i.cost);db.items.forEach(i=>delete i.cost);pl=[];$('#rev').hidden=true;ai.key='';localStorage.removeItem(AIKEY);$('#ai').elements.key.value=''}
   await write(db,null,false,t=>{const k=t.objectStore('kv');k.delete(OUT());k.put(sy,'sync');out.forEach(o=>k.put({id:o.id,op:o.op},['out',o.n]));if(!r.first)t.objectStore('bills').clear()});out.forEach(o=>o.disk=true);localStorage.removeItem(K);
-  msg('');brand();shopForm();draw();show('setup');syShow();syGo();await sync();syList();if(sy)alert('Connected as counter '+sy.letter+'. '+(syErr?syErr+' It will continue by itself.':''))}
+  msg('');brand();shopForm();draw();show('setup');syShow();syGo();await sync();syList();if(sy)alert('Connected as '+(sy.owner?'owner device ':'counter ')+sy.letter+'. '+(syErr?syErr+' It will continue by itself.':''))}
  catch(e){console.error(e);if(sy){syStop=true;alert('Data could not be saved. Reload this page and try again.')}else msg(syText(e),false)}}
 function syStart(){const s=window.startSync;delete window.startSync;if(s){sy=s.sy;out=s.out;V=view(sy.base);out.forEach(o=>replay(V,o.op,no=>db.bills.find(b=>b.no===no)))}
  $('#mform').onsubmit=e=>{e.preventDefault();mcJoin($('#mcode').value)};$('#mnow').onclick=()=>{syShow();sync();syList()};
- $('#madd').onclick=async()=>{try{$('#mlink').value=WEB+'#counter='+await rpc('mc_invite',{p_token:sy.token});$('#mnew').hidden=false;st('#mmsg','')}catch(e){st('#mmsg',syText(e),false)}};
+ let mown=false;const inv=async o=>{try{$('#mlink').value=WEB+(o?'#owner=':'#counter=')+await rpc('mc_invite',{p_token:sy.token,p_owner:o});mown=o;$('#mnote').textContent=o?'Owner link: it shows everything, including cost prices. Open it only on your own second phone or laptop. It works once, for 7 days.':'Counter link: open it on the counter computer. It works once, for 7 days. Cost prices and supplier bills are never sent there.';$('#mnew').hidden=false;st('#mmsg','')}catch(e){st('#mmsg',syText(e),false)}};$('#madd').onclick=()=>inv(false);$('#mownb').onclick=()=>inv(true);
  $('#mcopy').onclick=()=>navigator.clipboard.writeText($('#mlink').value).then(()=>st('#mmsg','Copied',true)).catch(()=>{$('#mlink').select();document.execCommand('copy')});
- $('#mwa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Open this link in Chrome on the new counter computer: '+$('#mlink').value),'_blank','noopener');
+ $('#mwa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent((mown?'Owner link. Open it in Chrome only on your own device: ':'Open this link in Chrome on the new counter computer: ')+$('#mlink').value),'_blank','noopener');
  $('#mlist').onclick=async e=>{const l=e.target.dataset.mr;if(!l||!confirm('Remove counter '+l+'? It will stop receiving and sending changes. Bills it has already sent are kept.'))return;try{await rpc('mc_remove',{p_token:sy.token,p_letter:l});syList()}catch(x){st('#mmsg',syText(x),false)}};
  document.querySelector('nav [data-v=setup]').addEventListener('click',()=>{syList();phList()});addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
- const h=()=>{const j=/^#counter=([0-9a-f]{64})$/.exec(location.hash);if(!j)return;history.replaceState(null,'',location.pathname+location.search);show('setup');$('#mcode').value=j[1];st('#mmsg','Enter a name for this counter, then press Connect this computer.');$('#mname').focus()};h();addEventListener('hashchange',h);syShow();syGo();sync()}
+ const h=()=>{const j=/^#(?:counter|owner)=([0-9a-f]{64})$/.exec(location.hash);if(!j)return;history.replaceState(null,'',location.pathname+location.search);show('setup');$('#mcode').value=j[1];st('#mmsg','Enter a name for this device, then press Connect this device.');$('#mname').focus()};h();addEventListener('hashchange',h);syShow();syGo();sync()}
 const total=l=>r2(l.reduce((a,x)=>a+x.price*x.qty,0)),pcs=l=>l.reduce((a,x)=>a+x.qty,0);
 const qr=t=>{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:8,scalable:true})};
 let ac;function beep(ok){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=ok?1100:220;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+(ok?.1:.6))}catch(e){}}
@@ -2569,8 +2573,8 @@ $('#agy').onclick=()=>answer(true);$('#agn').onclick=()=>answer(false);
 // ---------- Exchange. db.ret = {no,at,lines} is the credit from the old bill ----------
 const due=()=>r2(total(db.cart)-(db.ret?total(db.ret.lines):0));
 const billCode=b=>'CMD-BILL:'+b.no+':'+Math.floor(Date.parse(b.at)/1000).toString(36).toUpperCase();
-const oldBill=no=>db.bills.find(b=>b.no===no);
-const left=(o,code)=>o.lines.filter(l=>l.code===code).reduce((a,l)=>a+l.qty,0)-db.bills.reduce((a,b)=>b.ret&&!b.void&&b.ret.no===o.no?a+b.ret.lines.filter(l=>l.code===code).reduce((q,l)=>q+l.qty,0):a,0);
+const oldBill=no=>db.bills.find(b=>b.no===no)||(db.guest&&db.guest.no===no?db.guest:undefined);
+const left=(o,code)=>o.lines.filter(l=>l.code===code).reduce((a,l)=>a+l.qty,0)-db.bills.reduce((a,b)=>b.ret&&!b.void&&b.ret.no===o.no?a+b.ret.lines.filter(l=>l.code===code).reduce((q,l)=>q+l.qty,0):a,0)-[...(o.got||[]),...(db.rets||[]).filter(r=>r.no===o.no).flatMap(r=>r.lines)].reduce((a,l)=>l.code===code?a+l.qty:a,0);
 let xb=null,xq={};
 const xmsg=(t,ok)=>{$('#xm').textContent=t;$('#xm').className=ok?'okt':'badt';say(t,ok);return false};
 function xShow(){camStop();$('#xch').hidden=false;$('#xf').hidden=!!xb;$('#xs').hidden=$('#xok').hidden=!xb;$('#xm').textContent='';if(!xb){$('#xno').value='';$('#xno').focus()}else{$('#xno').blur();xDraw()}}
@@ -2584,12 +2588,15 @@ function xBill(b){
  if(db.ret&&db.ret.no!==b.no)return say('Finish or remove the exchange for bill '+db.ret.no+' first',false);
  if(!b.lines.some(l=>left(b,l.code)>0))return say('All items of bill '+b.no+' were already returned',false);
  xb=b;xq={};if(db.ret)for(const l of db.ret.lines)xq[l.code]=l.qty;xShow();say('Choose the items coming back',true)}
+let xWait=false;async function xFetch(m){if(xWait)return;if(db.ret)return say('Finish or remove the exchange for bill '+db.ret.no+' first',false);if(xb)return xmsg('Close this exchange first',false);xWait=true;say('Looking for bill '+m[1]+' online...',true);let b=null,er='';
+ try{b=await rpc('mc_bill',{p_token:sy.token,p_no:m[1],p_at:parseInt(m[2],36)})}catch(e){er=syText(e)}xWait=false;const t=x=>{say(x,false);if(!$('#xch').hidden&&!xb){$('#xm').textContent=x;$('#xm').className='badt'}};
+ if(er)return t(er+' A bill of another counter needs internet for an exchange.');if(!b)return t('Bill '+m[1]+' was not found online. Ask the other counter to connect to the internet.');if(db.ret||xb)return;db.guest=b;xBill(b)}
 function xScan(c){const m=/^CMD-BILL:([^:]+):([0-9A-Z]+)$/.exec(c),b=m&&db.bills.find(x=>String(x.no)===m[1]);
- if(!b||billCode(b)!==c)return say(sy?'This bill was not found. If another counter made it, wait until both are online':'This bill was not found on this computer',false);
+ if(!b||billCode(b)!==c)return m&&sy&&!sy.owner?xFetch(m):say(sy?'This bill was not found. If another counter made it, wait until both are online':'This bill was not found on this computer',false);
  if(xb&&xb!==b)return xmsg('Close this exchange first',false);if(!xb)xBill(b)}
 $('#xopen').onclick=()=>{if(db.ret)return xBill(oldBill(db.ret.no));xb=null;xShow()};$('#xedit').onclick=()=>{const o=oldBill(db.ret.no);o?xBill(o):say('The old bill was not found',false)};
 $('#xrem').onclick=()=>{db.ret=null;save();draw();say('Exchange removed',true)};$('#xx').onclick=xClose;
-$('#xf').onsubmit=e=>{e.preventDefault();const v=norm($('#xno').value);if(!v)return;let b;if(v.startsWith('CMD-BILL:'))xScan(v);else{b=db.bills.find(x=>String(x.no)===v);if(b)xBill(b);else say('Bill '+v.slice(0,20)+' was not found',false)}
+$('#xf').onsubmit=e=>{e.preventDefault();const v=norm($('#xno').value);if(!v)return;let b;if(v.startsWith('CMD-BILL:'))xScan(v);else{b=db.bills.find(x=>String(x.no)===v);if(b)xBill(b);else say(sy&&!sy.owner?'Bill '+v.slice(0,20)+' is not from this counter. Scan the QR printed on the bill':'Bill '+v.slice(0,20)+' was not found',false)}
  if(!xb){$('#xm').textContent=$('#msg').textContent;$('#xm').className='badt';$('#xno').select()}};
 $('#xl').onclick=e=>{const d=e.target.dataset;if(d.x)xAdd(xb.lines[d.x],+d.s)};
 $('#xok').onclick=()=>{const L=xb.lines.filter(l=>xq[l.code]>0).map(l=>({...l,qty:xq[l.code]}));if(!L.length)return xmsg('Choose at least one item',false);
@@ -2605,7 +2612,7 @@ function scan(raw){
   else return say('First answer: add 1 more '+a.name+'?',false)
  }else if(c.startsWith('CMD-ASK-'))return;
  if(xb&&!c.startsWith('CMD-BILL:')){const l=xb.lines.find(x=>x.code===c);if(l)return xAdd(l,1);return xmsg(find(c)?'This item is not on bill '+xb.no:'Press Done first',false)}
- if(/#(JODO|SALES|PHONE|COUNTER)=/.test(c))return say('Scan this QR with a phone camera',false);
+ if(/#(JODO|SALES|PHONE|COUNTER|OWNER)=/.test(c))return say('Scan this QR with a phone camera',false);
  if(isSales()&&/^CMD-(CASH|UPI|DONO|REPRINT|CART|BILL)/.test(c))return say('Payment is at the counter. Press Send to counter',false);
  if(c.startsWith('CMD-CART:'))return loadCart(c);
  if(c==='CMD-CASH'||c==='CMD-UPI')return finish(c.slice(4));
@@ -2725,7 +2732,7 @@ function drawSales(){
  const[from,to]=range(),a=from?+new Date(from+'T00:00'):-Infinity,z=to?new Date(to+'T00:00').setHours(24):Infinity,R=[],cs=new Set(fl.c==='*'?[]:[fl.c]);
  for(let n=db.bills.length;n--;){const b=db.bills[n],x=Date.parse(b.at);if(x>=a&&x<z){cs.add(counterOf(b.no));if(fl.c==='*'||counterOf(b.no)===fl.c)R.push(b)}else if(fl.p==='today'&&x<a)break}
  $('#fp').value=fl.p;$('#ff').value=from;$('#ft2').value=to;
- $('#fcl').hidden=!sy;if(sy){$('#fc').innerHTML='<option value="*">All</option>'+[...cs].sort().map(x=>`<option>${esc(x)}</option>`).join('');$('#fc').value=fl.c}
+ $('#fcl').hidden=!sy||!sy.owner;if(sy){$('#fc').innerHTML='<option value="*">All</option>'+[...cs].sort().map(x=>`<option>${esc(x)}</option>`).join('');$('#fc').value=fl.c}
  const names=[...new Set(R.map(b=>b.by||''))].sort();if(fl.by!=='*'&&!names.includes(fl.by))names.push(fl.by);
  $('#fs').innerHTML='<option value="*">All</option>'+names.map(x=>`<option value="=${esc(x)}">${x?esc(x):'No name (counter)'}</option>`).join('');$('#fs').value=fl.by==='*'?'*':'='+fl.by;
  const L=fl.by==='*'?R:R.filter(b=>(b.by||'')===fl.by),t=L.filter(b=>!b.void),sum=m=>r2(t.reduce((q,b)=>q+(m?paid(b,m):b.total),0));
@@ -2777,7 +2784,7 @@ document.addEventListener('click',e=>{
  const bl=db.bills.find(x=>x.no==d.n);
  if(d.a==='re')receipt(bl);
  if(d.a==='xch'){show('bill');xBill(bl)}
- const dep=d.a==='void'&&db.bills.find(x=>!x.void&&x.ret&&x.ret.no===bl.no);if(dep)alert('Bill '+bl.no+' has an exchange. Cancel bill '+dep.no+' first.');
+ const dep=d.a==='void'&&(db.bills.find(x=>!x.void&&x.ret&&x.ret.no===bl.no)||(x=>x&&{no:x.b})((db.rets||[]).find(x=>x.no===bl.no)));if(dep)alert('Bill '+bl.no+' has an exchange. Cancel bill '+dep.no+' first.');
  else if(d.a==='void'&&confirm('Cancel bill '+bl.no+' and return its items to stock?'+(bl.ret?' The exchange is undone too.':''))){bl.void=true;bl.lines.forEach(l=>{const i=find(l.code);if(i)i.stock+=l.qty});if(bl.ret)bl.ret.lines.forEach(l=>{const i=find(l.code);if(i)i.stock-=l.qty});save(bl);draw()}
  if(b.closest('#bill,nav,#again,#xch'))b.blur();
 });
@@ -3033,7 +3040,7 @@ $('#bkon').onchange=e=>{bk.on=!!e.target.value;bkSave()};
 $('#bktime').onchange=e=>{if(!e.target.value)return bkShow();bk.time=e.target.value;bk.slot=bkSlot(new Date());bkSave()};
 $('#bkdir').onclick=async()=>{let h;try{h=await showDirectoryPicker({id:'billing-backup',mode:'readwrite'})}catch(e){if(e.name!=='AbortError')alert('This folder cannot be used. Choose another one.');return}bk.dir=h;await bkSave().catch(()=>{});backup(true)};
 $('#bknow').onclick=$('#bkok').onclick=()=>backup(true);
-$('#ver').textContent='Version 23 multi-counter 2';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+$('#ver').textContent='Version 23 multi-counter 3';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const usage=()=>navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().then(e=>{$('#used').textContent=db.bills.length.toLocaleString('en-IN')+' bills saved, '+(e.usage/1048576).toFixed(1)+' MB used.'}).catch(()=>{}):0;usage();document.querySelector('nav [data-v=setup]').addEventListener('click',usage);
 brand();syStart();draw();
 // Sirf web link par: phone me app ki tarah install aur bina internet ke chalna
