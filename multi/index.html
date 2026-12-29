@@ -99,7 +99,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
  <form id="mix" hidden><label>Amount received by UPI (₹)<input id="mu" autocomplete="off" inputmode="decimal"></label><p id="mc" role="status"></p><button class="b">Print bill</button> <button class="b red" type="button" id="mx">Back</button></form></div>
  <div class="row"><button class="b" data-c="CMD-HATAO">Remove last</button><button class="b red" data-c="CMD-CANCEL">Clear all</button><button class="b" data-c="CMD-REPRINT">Reprint last bill</button><button class="b" id="xopen">Exchange</button></div></div></div>
 </section>
-<section class="view" id="items">
+<section class="view" id="items"><div class="card" id="labc" hidden><b>Labels for new stock</b><p id="labt" role="status"></p><details id="labs"><summary>See the items</summary><div id="labl"></div></details><div class="row" style="margin-top:12px"><button class="b" id="labp">Print labels</button><button class="b red" id="labx">Clear list</button></div></div>
  <form class="card" id="form"><b id="ft">Add new item</b><div class="row">
  <label>QR / barcode (blank = auto)<input name="code" maxlength="500"></label><button class="b" type="button" data-cam="code">Camera</button><label>Name<input name="name" required maxlength="40"></label><label>Size / colour<input name="size" maxlength="20"></label><label>HSN<input name="hsn" maxlength="8"></label>
  <label>Selling price incl. GST (₹)<input name="price" type="number" min="1" step="0.01" required></label><label>Quantity<input name="stock" type="number" step="1" value="1" required></label><button class="b">Save</button></div></form>
@@ -2509,6 +2509,7 @@ function record(bill,fresh,first){const add=op=>{op=copy(op);out.push({id:hex(12
  const have=new Set();for(const i of db.items){have.add(i.code);const o=V.items.get(i.code),set={};for(const k in i)if(k!=='code'&&k!=='stock'&&i[k]!==undefined&&(!o||i[k]!==o[k]))set[k]=i[k];const d=i.stock-(o?o.stock:0);if(!o||d||Object.keys(set).length)add({k:'item',code:i.code,set,...(d?{d}:{})})}
  for(const c of [...V.items.keys()])if(!have.has(c))add({k:'del',code:c});
  if(!V.shop||Object.keys(db.shop).some(k=>db.shop[k]!==V.shop[k]))add({k:'shop',v:db.shop});if(db.logo!==V.logo&&db.logo.length<LOGOMAX)add({k:'logo',v:db.logo});if((db.low||0)!==(V.low||0))add({k:'low',v:db.low||0});
+ if(db.labOut){add({k:'lab',d:db.labOut});delete db.labOut}
  return out.filter(o=>!o.disk)}
 async function rpc(f,a){const r=await fetch(SYNC.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{'content-type':'application/json',apikey:SYNC.key},body:JSON.stringify(a),signal:AbortSignal.timeout(25000)}),t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok)throw Error(j&&/^mc_/.test(j.message)?j.message:'server');return j}
 const syText=e=>({mc_removed:'This counter was removed from the online copy.',mc_paused:'The online copy is paused. Contact your software provider.',mc_code:'This link is wrong, already used or older than 7 days. Get a new one.',mc_owner:'Only the owner\'s device can do this.',mc_looks:'Too many bills were looked up. Try again after an hour.',mc_many:'Too many unused links. Use one of the earlier ones.'})[e&&e.message]||(navigator.onLine===false?'No internet.':'The online copy cannot be reached.');
@@ -2520,11 +2521,12 @@ async function sync(){if(!sy||syBusy||syStop||blockedTab||isPhone())return;syBus
  catch(e){syErr=syText(e);if(e.message==='mc_removed')sy.gone=true;if(e.broken){syStop=true;syErr='Data could not be saved. Reload this page.';alert('Data could not be saved. Free some disk space, then reload this page.')}}
  finally{syBusy=false;syShow()}}
 // Everything up to the database write runs in one go, so it cannot mix with a bill being made
-function take(R,cur){const S=view(sy.base),M=new Map(db.bills.map(b=>[b.no,b])),ch=new Set(),P=new Set(db.purchases.map(p=>p.id)),used=new Set(db.used),ids=new Set();let other=false;
+function take(R,cur){const S=view(sy.base),M=new Map(db.bills.map(b=>[b.no,b])),ch=new Set(),P=new Set(db.purchases.map(p=>p.id)),used=new Set(db.used),ids=new Set(),own=new Set(out.map(o=>o.id)),lab={...db.lab};let other=false;
  const put=b=>{if(!M.has(b.no)){M.set(b.no,b);db.bills.push(b)}ch.add(M.get(b.no))};
- for(const{s,id,op}of R){ids.add(id);if(op.k==='bill'){put(op.b);(op.u||[]).forEach(k=>used.add(k))}else if(op.k==='old')op.bs.forEach(put);else if(op.k==='pur'&&!P.has(op.p.id)){P.add(op.p.id);db.purchases.push(op.p)}
+ for(const{s,id,op}of R){ids.add(id);if(!own.has(id)){if(op.k==='item'&&op.d>0)lab[op.code]=(lab[op.code]||0)+op.d;else if(op.k==='del')delete lab[op.code];else if(op.k==='lab')labCut(lab,op.d)}
+  if(op.k==='bill'){put(op.b);(op.u||[]).forEach(k=>used.add(k))}else if(op.k==='old')op.bs.forEach(put);else if(op.k==='pur'&&!P.has(op.p.id)){P.add(op.p.id);db.purchases.push(op.p)}
   else if(op.k==='mv'){(op.u||[]).forEach(k=>used.add(k));if(op.r&&M.has(op.r.no))db.rets=[...(db.rets||[]),op.r];if(op.x!==undefined)db.rets=(db.rets||[]).filter(r=>r.b!==op.x)}
-  replay(S,op,no=>M.get(no));if(op.k==='void'&&M.has(op.no)){M.get(op.no).void=true;ch.add(M.get(op.no))}sy.cur=s}if(cur>sy.cur)sy.cur=cur;
+  replay(S,op,no=>M.get(no));if(op.k==='void'&&M.has(op.no)){M.get(op.no).void=true;ch.add(M.get(op.no))}sy.cur=s}if(cur>sy.cur)sy.cur=cur;db.lab=lab;
  const mine=out.filter(o=>ids.has(o.id));out=out.filter(o=>!ids.has(o.id));if(mine.length<R.length)other=true;
  sy.base=pack(S);V=view(sy.base);out.forEach(o=>replay(V,o.op,no=>M.get(no)));db.used=[...used].slice(-2000);
  if(other){db.items=db.items.filter(i=>V.items.has(i.code));const H=new Map(db.items.map(i=>[i.code,i]));for(const[c,v]of V.items){const i=H.get(c);if(i)Object.assign(i,v);else db.items.push({...v})}
@@ -2532,6 +2534,15 @@ function take(R,cur){const S=view(sy.base),M=new Map(db.bills.map(b=>[b.no,b])),
   db.bills.sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);db.purchases.sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);
   brand();draw();if(!$('#shop').contains(document.activeElement))shopForm()}
  return write(db,null,false,t=>{const k=t.objectStore('kv'),B=t.objectStore('bills');ch.forEach(b=>B.put(b));k.put(sy,'sync');mine.forEach(o=>k.delete(['out',o.n]))}).catch(e=>{e.broken=true;throw e})}
+// ---------- Labels for stock that another device added. db.lab = {code: pcs without a label yet}, the same on every device
+function labCut(L,d){for(const c in d)if(L[c]){L[c]-=d[c];if(!(L[c]>0))delete L[c]}}
+const labRows=()=>sy?db.items.map(i=>[i,Math.min((db.lab||{})[i.code]||0,i.stock)]).filter(x=>x[1]>0):[];
+function labDone(P,all){if(!sy)return;const d={};if(all)Object.assign(d,db.lab);else for(const[i,q,n=q]of P)d[i.code]=(d[i.code]||0)+n;if(!Object.keys(d).length)return;db.lab=db.lab||{};labCut(db.lab,d);db.labOut=d;save();draw()}
+function labDraw(){const L=labRows(),n=L.reduce((a,x)=>a+x[1],0);$('#labc').hidden=!L.length;if(!L.length)return;$('#labt').textContent=n+(n>1?' labels':' label')+' to print for '+L.length+(L.length>1?' items':' item')+' added on another device.'+(n>LABMAX?' They print '+LABMAX+' at a time.':'');
+ $('#labl').innerHTML=$('#labs').open?L.slice(0,200).map(([i,q])=>`<div class="phr"><span><b>${esc(i.name)}</b> <small>${esc(i.size)}, ${rs(i.price)}</small></span><b>${q}</b></div>`).join('')+(L.length>200?'<p>Only the first 200 items are shown.</p>':''):''}
+const LABMAX=300;
+function labPrint(){const P=[];let n=0;for(const[i,q]of labRows()){const k=Math.min(q,LABMAX-n);if(k<1)break;P.push([i,k,k===q?db.lab[i.code]:k]);n+=k}if(!P.length)return;
+ addEventListener('afterprint',()=>setTimeout(()=>{if(confirm('Did all '+n+' labels print correctly? OK removes them from the list. Cancel keeps them, so you can print again.'))labDone(P)},100),{once:true});labels(P)}
 function shopForm(){for(const k in db.shop)if($('#shop').elements[k])$('#shop').elements[k].value=db.shop[k]}
 function syShow(){const b=$('#syb');b.hidden=!sy||isPhone();$('#mcard').hidden=isPhone();$('#moff').hidden=!!sy&&!sy.gone;$('#mon').hidden=!sy;$('#phint').hidden=!!sy;if(!sy)return;const n=out.filter(o=>o.op.k==='bill').length,w=out.length?(n?n+(n>1?' bills':' bill'):'Some changes')+' waiting to go online. ':'';
  b.className=syErr?'w':'';document.body.classList.toggle('cnt',!sy.owner);b.textContent=(sy.owner?'Owner device ':'Counter ')+sy.letter+'. '+(syErr?syErr+' '+w+'Billing continues as normal.':w||(syAt?'Online copy is up to date.':'Connecting...'));$('#mst').textContent=b.textContent}
@@ -2547,11 +2558,11 @@ async function mcJoin(raw){const m=/(?:^|#(?:counter|owner)=)([0-9a-f]{64})\s*$/
   if(!fresh&&(!r.first||!r.owner))expNow();r=await rpc('mc_join',{...a,p_go:true});sy={token:tk,letter:r.letter,owner:!!r.owner,shop:r.shop,cur:0,base:emptyBase()};out=[];V=view(sy.base);
   if(r.first){if(fresh)db.items=[];record(null,false,true)}else{Object.assign(db,{items:[],bills:[],purchases:[],cart:[],ret:null,used:[],loaded:[],nextBill:1,nextCode:1001,logo:''})}
   if(fresh&&r.first&&db.shop.name==='My Shop')db.shop.name=r.shop,record(null,false,false);
-  db.rets=[];delete db.guest;if(!sy.owner){db.purchases=[];V.items.forEach(i=>delete i.cost);db.items.forEach(i=>delete i.cost);pl=[];$('#rev').hidden=true;ai.key='';localStorage.removeItem(AIKEY);$('#ai').elements.key.value=''}
+  db.rets=[];db.lab={};delete db.guest;if(!sy.owner){db.purchases=[];V.items.forEach(i=>delete i.cost);db.items.forEach(i=>delete i.cost);pl=[];$('#rev').hidden=true;ai.key='';localStorage.removeItem(AIKEY);$('#ai').elements.key.value=''}
   await write(db,null,false,t=>{const k=t.objectStore('kv');k.delete(OUT());k.put(sy,'sync');out.forEach(o=>k.put({id:o.id,op:o.op},['out',o.n]));if(!r.first)t.objectStore('bills').clear()});out.forEach(o=>o.disk=true);localStorage.removeItem(K);
   msg('');brand();shopForm();draw();show('setup');syShow();syGo();await sync();syList();if(sy)alert('Connected as '+(sy.owner?'owner device ':'counter ')+sy.letter+'. '+(syErr?syErr+' It will continue by itself.':''))}
  catch(e){console.error(e);if(sy){syStop=true;alert('Data could not be saved. Reload this page and try again.')}else msg(syText(e),false)}}
-function syStart(){const s=window.startSync;delete window.startSync;if(s){sy=s.sy;out=s.out;V=view(sy.base);out.forEach(o=>replay(V,o.op,no=>db.bills.find(b=>b.no===no)))}
+function syStart(){$('#labp').onclick=labPrint;$('#labs').ontoggle=labDraw;$('#labx').onclick=()=>{if(confirm('Clear this list without printing? It is cleared on every counter.'))labDone(null,true)};const s=window.startSync;delete window.startSync;if(s){sy=s.sy;out=s.out;V=view(sy.base);out.forEach(o=>replay(V,o.op,no=>db.bills.find(b=>b.no===no)))}
  $('#mform').onsubmit=e=>{e.preventDefault();mcJoin($('#mcode').value)};$('#mnow').onclick=()=>{syShow();sync();syList()};
  let mown=false;const inv=async o=>{try{$('#mlink').value=WEB+(o?'#owner=':'#counter=')+await rpc('mc_invite',{p_token:sy.token,p_owner:o});mown=o;$('#mnote').textContent=o?'Owner link: it shows everything, including cost prices. Open it only on your own second phone or laptop. It works once, for 7 days.':'Counter link: open it on the counter computer. It works once, for 7 days. Cost prices and supplier bills are never sent there.';$('#mnew').hidden=false;st('#mmsg','')}catch(e){st('#mmsg',syText(e),false)}};$('#madd').onclick=()=>inv(false);$('#mownb').onclick=()=>inv(true);
  $('#mcopy').onclick=()=>navigator.clipboard.writeText($('#mlink').value).then(()=>st('#mmsg','Copied',true)).catch(()=>{$('#mlink').select();document.execCommand('copy')});
@@ -2681,7 +2692,7 @@ function draw(){
  $('#xbar').hidden=!db.ret;if(db.ret)$('#xinfo').textContent='Exchange for bill '+db.ret.no+': '+pcs(db.ret.lines)+' pcs returned, '+rs(-total(db.ret.lines))+(db.cart.length?'':'. Now scan the new item.');
  const bc=$('[data-c="CMD-CASH"]'),bu=$('[data-c="CMD-UPI"]'),lb=du<0?'Refund':'Print bill';bc.textContent='Cash - '+lb;bu.textContent='UPI - '+lb;
  $('#total').textContent=(db.ret&&db.cart.length&&du<0?'Refund '+rs(-du):rs(du));$('#pcs').textContent=pcs(db.cart)+' pcs';
- if($('#items').classList.contains('on'))drawItems();
+ labDraw();if($('#items').classList.contains('on'))drawItems();
  drawSales();
 }
 // ---------- Inventory. "L / Blue" is size L, colour Blue ----------
@@ -2722,7 +2733,7 @@ $('#gform').onsubmit=e=>{e.preventDefault();if($('#gbox').hidden)return;const na
  if(dif)return st('#gm',name+' '+dif.size+' already exists at '+rs(dif.price)+'. Use the same price, or a different name for the new price.',false);
  const P=[];let add=0,neu=0;for(const[k,q]of Q){let i=have(k);if(!i){let c;do c='D'+(sy?sy.letter:'')+db.nextCode++;while(find(c));i={code:c,name,size:k,hsn,price,stock:0};db.items.push(i);neu++}else if(hsn)i.hsn=hsn;i.stock+=q;add+=q;if(q)P.push([i,q])}
  save();$('#gt').querySelectorAll('input').forEach(i=>i.value='');gShow(false);$('#gn').value=$('#gp').value=$('#gh').value='';$('#iq').value='';$('#if').value='all';draw();
- if(add&&confirm(add+' pcs saved, '+neu+' new items. Print '+add+' labels now?'))labels(P)};
+ if(add&&confirm(add+' pcs saved, '+neu+' new items. Print '+add+' labels now?')){labels(P);labDone(P)}};
 // ---------- Sales filter. Dates are local days, both ends included ----------
 let fl={p:'today',from:'',to:'',by:'*',c:'*'};
 const isoDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -2780,7 +2791,7 @@ document.addEventListener('click',e=>{
  if(d.a==='edit'){edit=db.items[d.n];edit0={...edit};for(const k of['code','name','size','hsn','price','stock'])$('#form').elements[k].value=edit[k]??'';$('#form').elements.code.readOnly=true;$('#ft').textContent='Edit: '+edit.name;scrollTo(0,0)}
  if(d.a==='idel'){const i=db.items[d.n];if(db.cart.some(l=>l.code===i.code))alert('This item is in the current bill. Finish or clear the bill first.');else if(confirm('Delete '+i.name+' '+i.size+' ('+i.code+') with '+i.stock+' pcs? Its QR labels will stop working. Past bills are kept.')){db.items.splice(d.n,1);if(edit===i){edit=null;$('#form').reset();$('#form').elements.code.readOnly=false;$('#ft').textContent='Add new item'}save();draw()}}
  if(d.a==='label'){const i=db.items[d.n],n=parseInt(prompt('How many labels?',Math.max(i.stock,1)));if(n>0)labels([[i,Math.min(n,500)]])}
- if(d.a==='plabel'){const a=db.purchases[d.n].lines.map(l=>[find(l.code),l.qty]).filter(x=>x[0]);if(confirm('Print '+a.reduce((t,x)=>t+x[1],0)+' labels?'))labels(a)}
+ if(d.a==='plabel'){const a=db.purchases[d.n].lines.map(l=>[find(l.code),l.qty]).filter(x=>x[0]);if(confirm('Print '+a.reduce((t,x)=>t+x[1],0)+' labels?')){labels(a);labDone(a)}}
  const bl=db.bills.find(x=>x.no==d.n);
  if(d.a==='re')receipt(bl);
  if(d.a==='xch'){show('bill');xBill(bl)}
@@ -3040,7 +3051,7 @@ $('#bkon').onchange=e=>{bk.on=!!e.target.value;bkSave()};
 $('#bktime').onchange=e=>{if(!e.target.value)return bkShow();bk.time=e.target.value;bk.slot=bkSlot(new Date());bkSave()};
 $('#bkdir').onclick=async()=>{let h;try{h=await showDirectoryPicker({id:'billing-backup',mode:'readwrite'})}catch(e){if(e.name!=='AbortError')alert('This folder cannot be used. Choose another one.');return}bk.dir=h;await bkSave().catch(()=>{});backup(true)};
 $('#bknow').onclick=$('#bkok').onclick=()=>backup(true);
-$('#ver').textContent='Version 23 multi-counter 3';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+$('#ver').textContent='Version 23 multi-counter 4';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const usage=()=>navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().then(e=>{$('#used').textContent=db.bills.length.toLocaleString('en-IN')+' bills saved, '+(e.usage/1048576).toFixed(1)+' MB used.'}).catch(()=>{}):0;usage();document.querySelector('nav [data-v=setup]').addEventListener('click',usage);
 brand();syStart();draw();
 // Sirf web link par: phone me app ki tarah install aur bina internet ke chalna
