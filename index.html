@@ -53,8 +53,9 @@ dialog{border:0;border-radius:12px;padding:20px;max-width:400px;width:calc(100% 
 #again{position:fixed;inset:0;background:#0b0e1cb0;z-index:25;display:grid;place-items:center;padding:16px}#again[hidden]{display:none}#again .card{max-width:420px;width:100%;box-sizing:border-box;margin:0;color:var(--ink)}#again p{font-size:19px;white-space:pre-line}#agn{background:#fff;color:var(--ink);border:1px solid #b9bfd3}@media print{#again{display:none!important}}
 #xch{position:fixed;inset:0;background:#0b0e1cb0;z-index:18;display:grid;place-items:center;padding:12px;overflow:auto}#xch[hidden],.sales #xopen{display:none}#xch .card{max-width:520px;width:100%;box-sizing:border-box;margin:0;color:var(--ink)}.xr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #dfe3ef}.xr>span{flex:1}.xr button{min-width:44px}.xr b{min-width:24px;text-align:center}#xbar{background:#fff4dc;border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:600}#xbar .row{margin-top:8px}.ret td{color:#a3261d}@media print{#xch{display:none!important}}
 .mx{overflow-x:auto}.mx table{width:auto;min-width:60%}.mx td,.mx th{text-align:center;padding:8px 10px;font-variant-numeric:tabular-nums}.mx th:first-child{text-align:left}.mx input{width:72px;text-align:center;margin:0}.lo{background:#fff0cf;font-weight:700}.no{background:#fbe4e1;color:var(--bad);font-weight:700}.gh{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.gh b{font-size:19px}
+#ssetc b:first-child{display:block;font-size:19px;margin-bottom:10px}
 #newv{background:#fff4dc;padding:10px 24px;font-weight:600;text-align:center}
-ol{margin:0 0 14px;padding-left:22px}.top [data-ss],.sales .top [data-ss]{display:none}@media(max-width:760px){.top #lopen{display:none}.top [data-ss]{display:block}}
+ol{margin:0 0 14px;padding-left:22px}.top [data-ss],.sales .top [data-ss]{display:none}.phone .top #lopen{display:none}.phone:not(.sales) .top [data-ss]{display:block}.phone .pc,body:not(.phone) .ph{display:none}
 #sbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;color:var(--mut);font-weight:600}
 #sendb,.sales [data-c="CMD-CASH"],.sales [data-c="CMD-UPI"],.sales [data-c="CMD-DONO"],.sales [data-c="CMD-REPRINT"],.sales #lopen,.sales nav [data-v=items],.sales nav [data-v=buy],.sales nav [data-v=sales]{display:none}.sales #sendb{display:block}
 #send{position:fixed;inset:0;background:#fff;z-index:16;overflow:auto;padding:0 16px 20px;text-align:center}#send .cambar{padding:12px 0}#sqr svg{display:block;margin:0 auto;width:min(92vw,58vh);height:auto}#ssum{font-size:30px;font-weight:800}#sdone{max-width:420px;margin:16px auto 0}
@@ -119,7 +120,8 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 <section class="view" id="sales"><div class="card"><div class="row"><label>Period<select id="fp"><option value="today">Today</option><option value="yday">Yesterday</option><option value="week">Last 7 days</option><option value="month">This month</option><option value="last">Last month</option><option value="all">All bills</option><option value="own" hidden>Chosen dates</option></select></label><label>From<input type="date" id="ff"></label><label>To<input type="date" id="ft2"></label><label>Salesperson<select id="fs"></select></label></div></div><div class="card stats" id="stats"></div><div class="card"><table><thead><tr><th>Bill</th><th>Time</th><th>Payment</th><th>Salesperson</th><th class="r">Pcs</th><th class="r">Total</th><th></th></tr></thead><tbody id="bills"></tbody></table><p id="bnote" role="status"></p></div></section>
 <section class="view" id="setup">
  <form class="card" id="shop"><b>Shop details (printed on the bill)</b><div class="row"><label>Name<input name="name" required></label><label>Address<input name="addr"></label><label>Phone<input name="phone"></label><label>GSTIN (leave blank if none)<input name="gstin"></label><label>Footer line on the bill<input name="footer" maxlength="120"></label><button class="b">Save</button></div></form>
- <div class="card" id="ssetc"><b>Salesperson phone</b><ol><li>On the counter computer, open Billing and press Connect phone. A QR appears.</li><li>On the salesperson's phone, press the button below and scan that QR.</li></ol><button class="b" data-ss>Set up this phone for a salesperson</button></div>
+ <div class="card" id="ssetc"><div class="pc"><b>Connect a salesperson's phone</b><p>Press the button. A QR appears on this screen. Scan it with the camera of the salesperson's phone and open the link in Chrome.</p><button class="b" id="spc">Show the QR for the phone</button></div>
+ <div class="ph"><b>Salesperson phone</b><ol><li>On the counter computer, open Settings and press "Show the QR for the phone".</li><li>On this phone, press the button below and scan that QR.</li></ol><button class="b" data-ss>Set up this phone for a salesperson</button></div></div>
  <div class="card" id="scard" hidden><b>Salesperson mode</b><p>This phone builds bills for the main counter. Payment and printing happen at the counter.</p><div class="row" style="margin-bottom:14px"><label>Salesperson name (printed on the bill)<input id="sname" maxlength="20"></label><button class="b" id="snsave">Save name</button></div><button class="b red" id="sstop">Stop salesperson mode</button></div>
  <div class="card" id="pcard"><b>Bill printer</b><p>Choose the paper your printer uses. This is saved on this computer only, so every counter can have its own setup.</p>
  <div class="row"><label>Paper size<select id="pp"><option value="58">58 mm roll (2 inch POS)</option><option value="80">80 mm roll (3 inch POS)</option><option value="A5">A5 sheet (half page)</option><option value="A4">A4 sheet (full page)</option><option value="own">Other roll width</option></select></label><label id="pwl">Roll width (mm)<input id="pw" type="number" min="40" max="210" step="1"></label><label>Empty space at each side (mm)<input id="pm" type="number" min="0" max="25" step="0.5"></label><label>Text size<select id="pz"><option value="0.88">Small</option><option value="1">Normal</option><option value="1.15">Large</option><option value="1.3">Extra large</option></select></label></div>
@@ -133,7 +135,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
  <div class="card"><b>Backup</b><p>All data is stored in this browser on this device. You can also download or restore a backup here. <span id="used"></span> <span id="ver"></span></p><div class="row"><button class="b" id="exp">Download backup</button><label>Restore a backup<input type="file" id="imp" accept=".json"></label></div></div>
 </section>
 </main>
-<div id="link" hidden><div class="card"><b>Use a phone as the scanner</b><p>Scan this QR with the phone camera and open the link. Items scanned on the phone will then appear here. Both devices need internet.</p><div id="lqr"></div><p id="lst" role="status"></p><p><strong>Salesperson not at the counter?</strong> Send them this setup link. Share it only with your staff.</p><div class="row" style="margin-bottom:12px"><button class="b" id="lwa">Send on WhatsApp</button><button class="b" id="lcopy">Copy setup link</button></div><div class="row"><button class="b" id="lnew">New QR (disconnect phones)</button><button class="b" id="lclose">Close</button></div></div></div>
+<div id="link" hidden><div class="card"><b id="lh"></b><p id="lp"></p><div id="lqr"></div><p id="lst" role="status"></p><p><strong>Salesperson not at the counter?</strong> Send them this setup link. Share it only with your staff.</p><div class="row" style="margin-bottom:12px"><button class="b" id="lwa">Send on WhatsApp</button><button class="b" id="lcopy">Copy setup link</button></div><div class="row"><button class="b" id="lnew">New QR (disconnect phones)</button><button class="b" id="lclose">Close</button></div></div></div>
 <div id="remote" hidden><div class="cambar"><b>Phone scanner</b><button class="b" id="rx">Disconnect</button></div><p id="rst" role="status"></p><div class="card"><span id="rpcs"></span><div id="rtot"></div><div id="rmsg" role="status"></div></div>
 <button class="b big upi" id="rcam">Scan with camera</button><div class="rb"><button class="b big" data-r="CMD-CASH">Cash bill</button><button class="b big upi" data-r="CMD-UPI">UPI bill</button></div><button class="b" data-r="CMD-HATAO">Remove last</button>
 <div class="card" style="margin-top:18px"><b>Salesperson mode</b><p>Build the whole bill on this phone, then show one QR at the counter. The item list is copied from the desktop.</p><button class="b" id="smode">Use salesperson mode</button><p id="smsg" role="status"></p></div></div>
@@ -2464,6 +2466,8 @@ function replaceAll(d){const t=idb.transaction(['kv','bills'],'readwrite',{durab
 </script>
 <script type="text/plain" id="app">
 const $=q=>document.querySelector(q);
+// Decided by the device, not the window width: a zoomed computer must stay a computer
+document.body.classList.toggle('phone',/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rs=n=>(n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const r2=n=>Math.round(n*100)/100, norm=s=>s.trim().toUpperCase();
@@ -2526,7 +2530,7 @@ function scan(raw){
   else return say('First answer: add 1 more '+a.name+'?',false)
  }else if(c.startsWith('CMD-ASK-'))return;
  if(xb&&!c.startsWith('CMD-BILL:')){const l=xb.lines.find(x=>x.code===c);if(l)return xAdd(l,1);return xmsg(find(c)?'This item is not on bill '+xb.no:'Press Done first',false)}
- if(c.includes('#JODO='))return say('Scan this QR with a phone camera',false);
+ if(/#(JODO|SALES)=/.test(c))return say('Scan this QR with a phone camera',false);
  if(isSales()&&/^CMD-(CASH|UPI|DONO|REPRINT|CART|BILL)/.test(c))return say('Payment is at the counter. Press Send to counter',false);
  if(c.startsWith('CMD-CART:'))return loadCart(c);
  if(c==='CMD-CASH'||c==='CMD-UPI')return finish(c.slice(4));
@@ -2665,7 +2669,7 @@ async function decode(src,w,h){
 // Sirf dibbe ke andar ka hissa padho, taaki paas wala doosra QR scan na ho
 function boxShot(v){const a=v.getBoundingClientRect(),b=$('#cam .box').getBoundingClientRect(),k=Math.max(a.width/v.videoWidth,a.height/v.videoHeight),w=Math.min(b.width*1.1/k,v.videoWidth,v.videoHeight),c=document.createElement('canvas');
  c.width=c.height=Math.round(Math.min(640,Math.max(w,360)));c.getContext('2d',{willReadFrequently:true}).drawImage(v,(v.videoWidth-w)/2,(v.videoHeight-w)/2,w,w,0,0,c.width,c.height);return c}
-function got(c){if(navigator.vibrate)navigator.vibrate(60);const j=/#jodo=([0-9a-f]{32})$/.exec(c);if(j){camStop();return pair(j[1],camTo==='pair')}if(camTo==='pair')return camOn?($('#cmsg').textContent='Not the counter QR. Press Connect phone on the counter computer.',$('#cmsg').className='bad',beep(false)):alert('Not the counter QR. Press Connect phone on the counter computer.');if(camTo==='remote')return sendScan(c);if(camTo==='code'){camStop();$('#form').elements.code.value=norm(c);beep(true);$('#form').elements.name.focus()}else scan(c)}
+function got(c){if(navigator.vibrate)navigator.vibrate(60);const j=/#(jodo|sales)=([0-9a-f]{32})$/.exec(c);if(j){camStop();if(!document.body.classList.contains('phone'))return say('Scan this QR with the salesperson\'s phone, not with this computer',false);return pair(j[2],camTo==='pair'||j[1]==='sales')}if(camTo==='pair')return camOn?($('#cmsg').textContent='Not the counter QR. Press Connect phone on the counter computer.',$('#cmsg').className='bad',beep(false)):alert('Not the counter QR. Press Connect phone on the counter computer.');if(camTo==='remote')return sendScan(c);if(camTo==='code'){camStop();$('#form').elements.code.value=norm(c);beep(true);$('#form').elements.name.focus()}else scan(c)}
 function camStop(){if(!camOn)return;camOn.getTracks().forEach(t=>t.stop());camOn=null;$('#cam video').srcObject=null;$('#cam').hidden=true}
 async function camStart(to){
  camTo=to;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return $('#snap').click();
@@ -2857,11 +2861,13 @@ function lstat(){const on=linked();if(isSales())return;
  if(isRemote()){$('#rst').textContent=on?'Connected to desktop':joined?lk.auto?'Waiting for the counter. Keep Billing open there.':'Open the Billing page on the desktop':'Connecting...';$('#rst').className=on?'okt':'badt'}
  else{$('#ldot').className=on?'on':'';$('#llab').textContent=on?'Phone connected':'Connect phone';$('#lst').textContent=on?'Phone connected. Start scanning.':!lk?'':!joined?'Connecting...':'Waiting for the phone...';$('#lst').className=on?'okt':''}}
 const lsave=()=>lk?localStorage.setItem(LKEY,JSON.stringify(lk)):localStorage.removeItem(LKEY);
-function lqr(){$('#lqr').innerHTML=qr(WEB+'#jodo='+lk.room)}
+let lsales=false;
+function lqr(){$('#lqr').innerHTML=qr(lsales?slink():WEB+'#jodo='+lk.room);$('#lh').textContent=lsales?'Connect a salesperson\'s phone':'Use a phone as the scanner';$('#lp').textContent=lsales?'Scan this QR with the camera of the salesperson\'s phone and open the link in Chrome. The item list is then copied to that phone. Both devices need internet.':'Scan this QR with the phone camera and open the link. Items scanned on the phone will then appear here. Both devices need internet.'}
 function pair(room,sales){if(lk&&lk.role==='desktop'&&lk.room===room)return say('Scan this QR from another phone',false);disconnect();lk={role:'mobile',room,...(sales?{auto:true}:{})};lsave();remoteUI();salesUI();connect()}
 function remoteUI(){$('#remote').hidden=!isRemote();$('#rpcs').textContent='0 pcs';$('#rtot').textContent=rs(0);$('#rmsg').textContent='';lstat()}
 function desk(){connect()}
-$('#lopen').onclick=()=>{if(!lk){lk={role:'desktop',room:rid(16)};lsave()}lqr();$('#link').hidden=false;lstat();desk()};
+const lshow=x=>{lsales=x;if(!lk){lk={role:'desktop',room:rid(16)};lsave()}lqr();$('#link').hidden=false;lstat();desk()};
+$('#lopen').onclick=()=>lshow(false);$('#spc').onclick=()=>lshow(true);
 const slink=()=>WEB+'#sales='+lk.room;
 $('#lwa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Billing setup for salesperson. Open this link in Chrome on your phone: '+slink()),'_blank','noopener');
 $('#lcopy').onclick=()=>navigator.clipboard.writeText(slink()).then(()=>{$('#lcopy').textContent='Copied';setTimeout(()=>$('#lcopy').textContent='Copy setup link',2000)}).catch(()=>prompt('Copy this link',slink()));
@@ -2903,7 +2909,7 @@ $('#bkon').onchange=e=>{bk.on=!!e.target.value;bkSave()};
 $('#bktime').onchange=e=>{if(!e.target.value)return bkShow();bk.time=e.target.value;bk.slot=bkSlot(new Date());bkSave()};
 $('#bkdir').onclick=async()=>{let h;try{h=await showDirectoryPicker({id:'billing-backup',mode:'readwrite'})}catch(e){if(e.name!=='AbortError')alert('This folder cannot be used. Choose another one.');return}bk.dir=h;await bkSave().catch(()=>{});backup(true)};
 $('#bknow').onclick=$('#bkok').onclick=()=>backup(true);
-$('#ver').textContent='Version 20';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+$('#ver').textContent='Version 21';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const usage=()=>navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().then(e=>{$('#used').textContent=db.bills.length.toLocaleString('en-IN')+' bills saved, '+(e.usage/1048576).toFixed(1)+' MB used.'}).catch(()=>{}):0;usage();document.querySelector('nav [data-v=setup]').addEventListener('click',usage);
 brand();draw();
 // Sirf web link par: phone me app ki tarah install aur bina internet ke chalna
